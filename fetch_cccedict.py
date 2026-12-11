@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""下载 CC-CEDICT，为 data/hanzidb_general_standard.csv 里的字抽出单字条目的英文释义，写入 data/cedict/cedict-<日期>.tsv。
+"""下载 CC-CEDICT，为两份原始抓取（GSC 列表与按字频列表）里的全部字抽出单字条目的英文释义，写入 data/cedict/cedict-<日期>.tsv。
 
 build.py 用它给成品里仍然空着的 definition 补值。
 
@@ -15,7 +15,6 @@ build.py 用它给成品里仍然空着的 definition 补值。
 用法：python3 fetch_cccedict.py
 """
 
-import csv
 import gzip
 import hashlib
 import re
@@ -24,8 +23,9 @@ import urllib.request
 from collections import defaultdict
 from pathlib import Path
 
+import build
+
 ROOT = Path(__file__).resolve().parent
-RAW_CSV = ROOT / 'data' / 'hanzidb_general_standard.csv'
 OUT_DIR = ROOT / 'data' / 'cedict'
 OUT_PATTERN = 'cedict-{date}.tsv'
 
@@ -40,14 +40,11 @@ class FetchError(Exception):
 
 
 def read_characters():
-  """原始抓取里的字，保持顺序。"""
-  if not RAW_CSV.is_file():
-    raise FetchError(f'缺少 {RAW_CSV.relative_to(ROOT)}，先运行 python3 fetch_general_standard.py')
-  with RAW_CSV.open(encoding='utf-8', newline='') as handle:
-    reader = csv.DictReader(handle)
-    if reader.fieldnames is None or 'character' not in reader.fieldnames:
-      raise FetchError(f'{RAW_CSV.relative_to(ROOT)} 没有 character 列')
-    return [row['character'] for row in reader]
+  """两份原始抓取里的全部字（GSC 列表的字在前），保持顺序。"""
+  try:
+    return build.raw_characters()
+  except build.BuildError as error:
+    raise FetchError(str(error)) from error
 
 
 def download():
@@ -108,7 +105,7 @@ def main():
     for char in characters:
       if char in definitions:
         handle.write(f'{char}\t{definitions[char]}\n')
-  print(f'已写出 {out.relative_to(ROOT)}：{len(definitions):,} 个字有释义（原始抓取共 {len(characters):,} 字）')
+  print(f'已写出 {out.relative_to(ROOT)}：{len(definitions):,} 个字有释义（两份原始抓取共 {len(characters):,} 字）')
   return 0
 
 

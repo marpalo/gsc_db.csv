@@ -13,7 +13,7 @@
 
 这是派生数据，不是 CC-CEDICT 的原样拷贝：
 
-- 只含 `data/hanzidb_general_standard.csv` 里有单字条目的字（7,784 个），每个字一行，顺序同原始抓取；不含读音。
+- 只含两份原始抓取里有单字条目的字（8,447 个），每个字一行，顺序同 Unihan 抽取文件；不含读音。
 - 只收单字条目（繁体、简体都是一个字），按简体字归并；一个字的多个词条按文件顺序合并。
 - 每个字的释义是它全部词条的全部释义，用「; 」连接。去掉了量词信息（`CL:…`），把「繁|简[拼音]」写成「简[拼音]」，其余原样。
 
@@ -24,4 +24,4 @@ CC-CEDICT 以 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) �
 - CC-CEDICT：Community maintained free Chinese-English dictionary，发布者 MDBG。
 - CEDICT：Copyright (C) 1997, 1998 Paul Andrew Denisowski。
 
-成品 `gsc_db.csv`、`gsc_db.json` 的 `definition` 列里有 167 个值取自本文件。再分发成品时，这部分内容的署名和相同许可（ShareAlike）要求同样适用。
+成品 `gsc_db.csv`、`gsc_db.json` 的 `definition` 列里有 291 个值取自本文件（GSC 内 167，GSC 外 124），字表见同目录的 `cedict-derived-characters.txt`，由 `build.py` 生成。再分发成品时，这部分内容的署名和相同许可（ShareAlike）要求同样适用。

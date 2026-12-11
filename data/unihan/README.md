@@ -2,7 +2,7 @@
 
 `unihan-18.0.0.tsv` 由 `fetch_unihan.py` 从 [Unihan.zip](https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip)（Unicode 18.0.0，数据日期 2026-07-31）抽取，不是完整的 Unihan：
 
-- 只含 `data/hanzidb_general_standard.csv` 里出现的 8,105 个字，每个字一行，顺序同原始抓取。
+- 只含两份原始抓取里出现的 11,062 个字（`data/hanzidb_general_standard.csv` 的 8,105 字，加 `data/hanzidb_by_frequency.csv` 里其余的 2,957 字），每个字一行，先是 GSC 列表的字，再按字频列表里其余的字的顺序。
 - 只含 4 个字段，没有的留空：
   - `kMandarin`：普通话读音；多个读音按常用度以空格分隔。
   - `kDefinition`：英文释义。

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""下载 Unihan 18.0.0，为 data/hanzidb_general_standard.csv 里的字抽出 4 个字段，写入 data/unihan/unihan-18.0.0.tsv。
+"""下载 Unihan 18.0.0，为两份原始抓取（GSC 列表与按字频列表）里的全部字抽出 4 个字段，写入 data/unihan/unihan-18.0.0.tsv。
 
 build.py 用这份抽取结果给成品的空字段补值。只保留用得到的字和字段，仓库里不存完整的 Unihan。
 
@@ -7,13 +7,12 @@ build.py 用这份抽取结果给成品的空字段补值。只保留用得到�
 - 字段位置以压缩包内各文件为准，不写死：
   kMandarin（普通话读音，多个读音按常用度用空格分隔）、kDefinition（英文释义）、
   kTotalStrokes（笔画数）、kRSUnicode（部首号.剩余笔画数）。
-- 原始抓取里的每个字占一行，没有的字段留空。
+- 两份原始抓取里的每个字占一行，没有的字段留空。
 - 许可：Unicode License V3，全文见同目录的 LICENSE。
 
 用法：python3 fetch_unihan.py
 """
 
-import csv
 import hashlib
 import io
 import re
@@ -22,8 +21,9 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
+import build
+
 ROOT = Path(__file__).resolve().parent
-RAW_CSV = ROOT / 'data' / 'hanzidb_general_standard.csv'
 OUT_DIR = ROOT / 'data' / 'unihan'
 OUT_TSV = OUT_DIR / 'unihan-18.0.0.tsv'
 
@@ -39,14 +39,11 @@ class FetchError(Exception):
 
 
 def read_characters():
-  """原始抓取里的字，保持顺序。"""
-  if not RAW_CSV.is_file():
-    raise FetchError(f'缺少 {RAW_CSV.relative_to(ROOT)}，先运行 python3 fetch_general_standard.py')
-  with RAW_CSV.open(encoding='utf-8', newline='') as handle:
-    reader = csv.DictReader(handle)
-    if reader.fieldnames is None or 'character' not in reader.fieldnames:
-      raise FetchError(f'{RAW_CSV.relative_to(ROOT)} 没有 character 列')
-    return [row['character'] for row in reader]
+  """两份原始抓取里的全部字（GSC 列表的字在前），保持顺序。"""
+  try:
+    return build.raw_characters()
+  except build.BuildError as error:
+    raise FetchError(str(error)) from error
 
 
 def download():
