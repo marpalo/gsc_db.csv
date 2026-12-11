@@ -1008,7 +1008,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 2886,苟,gǒu,"careless, frivolous; illicit; grammatical particle: if, but, if only; surname; grass name; distinguish DKW 30853 (ji4)",艸,140.5,8,7-9,1007
 2853,苑,yuàn,"pasture, park, garden; mansion",艸,140.5,8,,1008
 3798,苞,bāo,"a variety of rush; firm, enduring; to burst forth",艸,140.5,8,,1009
-705,范,fàn,surname; bee-like insect,艸,140.5,8 9,5,1010
+705,范,fàn,surname; bee-like insect,艸,140.5,8,5,1010
 255,直,zhí,"straight, erect, vertical",目,109.3,8,3,1011
 4472,茁,zhuó,"to sprout, flourish; sprouts appearing above-ground; vigorous",艸,140.5,8,7-9,1012
 3136,茄,jiā,eggplant,艸,140.5,8,5,1013
@@ -4188,7 +4188,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 5013,哐,kuāng,syllable,口,30.6,9,,4187
 6853,眄,miǎn,to look askance; looking dull,目,109.4,9,,4188
 6818,眍,kōu,sunken,目,109.4,9,,4189
-10039,𠳐,bāng,(onom.) bang (door slamming shut etc); rat-a-tat (knocking on a door etc),口,30.7,10,,4190
+10039,𠳐,bāng,(onom.) bang (door slamming shut etc); rat-a-tat (knocking on a door etc),口,30.7,9,,4190
 4751,郢,yǐng,ancient city in Hubei,邑,163.7,9,,4191
 5993,眇,miǎo,"blind in one eye; minute, minuscule",目,109.4,9,,4192
 6854,眊,mào,"dim-sighted; dull, bewildered",目,109.4,9,,4193
@@ -4544,7 +4544,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 5886,铋,bì,bismuth,金,167.5,10,,4543
 6178,铌,ní,niobium,金,167.5,10,,4544
 5709,铍,pī,beryllium,金,167.5,10,,4545
-10052,䥽,pō,"(simplified form of 鏺) farm tool; blade in both side with a long handle used to cut weeds, to exterminate; to settle disorders",金,167.5,13,,4546
+10052,䥽,pō,"(simplified form of 鏺) farm tool; blade in both side with a long handle used to cut weeds, to exterminate; to settle disorders",金,167.5,10,,4546
 3688,铎,duó,bell; surname,金,167.5,10,,4547
 4914,氩,yà,argonium,气,84.6,10,,4548
 4841,氤,yīn,"hanging fog, misty",气,84.6,10,,4549
@@ -6109,7 +6109,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 4309,噼,pī,sound; (Cant.) a child's buttocks,口,30.13,16,,6108
 4168,罹,lí,"sorrow, grief; incur, meet with",网,122.11,16,,6109
 5244,圜,huán,"circle, surround; encircle",囗,31.13,16,,6110
-9711,䦃,zhuō,"(simplified form) to dig with a hoe, a big hoe",金,167.12,20,,6111
+9711,䦃,zhuō,"(simplified form) to dig with a hoe, a big hoe",金,167.12,16,,6111
 2727,镖,biāo,"dart, spear, harpoon; escort",金,167.11,16,,6112
 6229,镗,tāng,boring tool,金,167.11,16,,6113
 7778,镘,màn,trowel,金,167.11,16,,6114
@@ -6547,7 +6547,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 5593,闫,yàn,village gate,門,169.3,6,,6546
 10150,𬇕,wàn,variant of 漫[man4]; overflow of water; spreading,水,85.3,6,,6547
 10151,汋,zhuó,to pour,水,85.3,6,,6548
-6088,䜣,xīn,(simplified form of 訢) (same as 欣) joy; delight; happy,言,149.4,11,,6549
+6088,䜣,xīn,(simplified form of 訢) (same as 欣) joy; delight; happy,言,149.4,6,,6549
 10152,讻,xiōng,noisily; uproarious; troublesome,言,149.4,6,,6550
 10153,𬣞,zhǔ,wisdom,言,149.4,6,,6551
 10154,孖,mā,twins,子,39.3,6,,6552
@@ -6574,7 +6574,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 6550,芘,pí,Malva sylvestris,艸,140.4,7,,6573
 6128,芴,wù,(old) vaguely; suddenly; fluorene C13H10; (old) name of an edible wild plant,艸,140.4,7,,6574
 10171,芠,wén,,艸,140.4,7,,6575
-10172,𫇭,wěi,,艸,140.4,8,,6576
+10172,𫇭,wěi,,艸,140.4,7,,6576
 5635,芤,kōu,hollow; scallion stalk,艸,140.4,7,,6577
 10173,杕,dì,alone,木,75.3,7,,6578
 10174,杙,yì,a tiny wooden post; peg,木,75.3,7,,6579
@@ -6631,7 +6631,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 10208,𫸩,kōu,nock at end of bow; stretch,弓,57.4,7,,6630
 10209,岊,jié,foothill,山,46.4,7,,6631
 6938,阽,diàn,wall ready to fall; danger,阜,170.5,7,,6632
-10210,䢺,chū,name of a place in today's Sichuan Province,邑,163.5,8,,6633
+10210,䢺,chū,name of a place in today's Sichuan Province,邑,163.5,7,,6633
 6676,阼,zuò,the steps leading to the eastern door,阜,170.5,7,,6634
 10211,妧,wàn,,女,38.4,7,,6635
 10212,妘,yún,surname,女,38.4,7,,6636
@@ -6655,8 +6655,8 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 10225,坽,líng,(literary) precipitous cliff; (used in place names),土,32.5,8,,6654
 10226,弆,jǔ,to collect,廾,55.5,8,,6655
 6738,耵,dīng,earwax,耳,128.2,8,,6656
-10227,䢼,gōng,"name of a state in old times, name of a pavilion",邑,163.6,9,,6657
-10228,𦭜,zhī,,艸,140.5,9,,6658
+10227,䢼,gōng,"name of a state in old times, name of a pavilion",邑,163.6,8,,6657
+10228,𦭜,zhī,,艸,140.5,8,,6658
 10229,茋,dǐ,,艸,140.5,8,,6659
 7800,苧,níng,"China grass, ramie (Boehmeria nivea)",艸,140.5,8,,6660
 7247,苾,bì,"smell, fragrance, aroma",艸,140.5,8,,6661
@@ -6730,14 +6730,14 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 10275,祊,bēng,river in Shandong; space inside,示,113.4,8,,6729
 10276,𫍣,tóng,,言,149.6,8,,6730
 10277,𬣳,hěn,difficulty in speaking; wrangling,言,149.6,8,,6731
-10278,𬩽,xún,county in Shandong province,邑,163.6,9,,6732
+10278,𬩽,xún,county in Shandong province,邑,163.6,8,,6732
 10279,鸤,shī,"turtledove, cuckoo",鳥,196.3,8,,6733
 10280,弢,tāo,bow case; scabbard; sheathe,弓,57.5,8,,6734
 10281,弨,chāo,bow,弓,57.5,8,,6735
 10282,陑,ér,place name,阜,170.6,8,,6736
-10283,𬮿,gài,,阜,170.6,9,,6737
+10283,𬮿,gài,,阜,170.6,8,,6737
 10284,陎,shū,surname Shu; (name of an ancient place),阜,170.6,8,,6738
-10285,𬯀,jī,to rise up; a rainbow; to fall,阜,170.6,9,,6739
+10285,𬯀,jī,to rise up; a rainbow; to fall,阜,170.6,8,,6739
 6635,卺,jǐn,(nuptial) winecups,卩,26.6,8,,6740
 10286,乸,nǎ,(Cant.) feminine suffix,毋,80.3,8,,6741
 10287,妭,bá,(literary) beautiful woman; old variant of 魃[ba2],女,38.5,8,,6742
@@ -6748,7 +6748,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 10291,𬳵,pī,gallop,馬,187.5,8,,6747
 6988,驵,zǎng,"excellent horse, noble steed",馬,187.5,8,,6748
 10292,𬳶,jiōng,big,馬,187.5,8,,6749
-10293,䌹,jiǒng,"(simplified form of 絅) (same as 褧) a garment of one colour with no lining, a dust coat",糸,120.5,11,,6750
+10293,䌹,jiǒng,"(simplified form of 絅) (same as 褧) a garment of one colour with no lining, a dust coat",糸,120.5,8,,6750
 5979,驺,zōu,mounted escort; groom,馬,187.5,8,,6751
 10294,𫠊,xuán,"an one-year-old horse, a black horse",馬,187.5,8,,6752
 6940,绋,fú,large rope; rope attached to bier,糸,120.5,8,,6753
@@ -6792,7 +6792,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 10317,𬜬,màn,,艸,140.6,9,,6791
 10318,荓,píng,,艸,140.8,9,,6792
 10319,茳,jiāng,"Cyperus malaccensis, short-leaved Malacca galingale",艸,140.6,9,,6793
-10320,𦰡,nà,,艸,140.7,11,,6794
+10320,𦰡,nà,,艸,140.7,9,,6794
 6443,茛,gèn,ranunculus,艸,140.6,9,,6795
 4500,荭,hóng,herb,艸,140.6,9,,6796
 10321,㭕,qū,a board (on the back of a donkey) for carrying things; saddle,木,75.5,9,,6797
@@ -6804,7 +6804,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 10326,柖,sháo,,木,75.5,9,,6803
 10327,郚,wú,towns in Shandong province,邑,163.7,9,,6804
 10328,剅,lóu,mouth of a stream; waterway beneath a dam,刀,18.7,9,,6805
-8751,䴓,shī,general term for a group of small birds,鳥,196.4,15,,6806
+8751,䴓,shī,general term for a group of small birds,鳥,196.4,9,,6806
 7986,迺,nǎi,"then, thereupon, only then",辵,162.6,9,,6807
 10329,厖,páng,bulky; thick and large; confused,厂,27.7,9,,6808
 10330,砆,fū,1/2 pr stone,石,112.4,9,,6809
@@ -6812,7 +6812,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 10331,砄,jué,stone; rock,石,112.4,9,,6811
 10332,耏,nài,whiskers,而,126.3,9,,6812
 10333,奓,zhā,extravagant,大,37.6,9,,6813
-8753,䶮,yǎn,used in personal names,龍,212.4,20,,6814
+8753,䶮,yǎn,used in personal names,龍,212.4,9,,6814
 7264,轵,zhǐ,end of axle; divergent,車,159.5,9,,6815
 9008,轷,hū,surname,車,159.5,9,,6816
 6816,轹,lì,run over something with vehicle,車,159.5,9,,6817
@@ -6920,7 +6920,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 10406,𬘡,yīn,matting; coverlet; cloudy,糸,120.6,9,,6919
 10407,𬳽,shēn,crowd,馬,187.6,9,,6920
 10408,𬘩,tīng,silk braided cord,糸,120.7,9,,6921
-10409,𫄧,yán,the hanging flap in the front of a hat,糸,120.7,10,,6922
+10409,𫄧,yán,the hanging flap in the front of a hat,糸,120.7,9,,6922
 6434,彖,tuàn,a hog; a hedgehog; a porcupine,彐,58.6,9,,6923
 10410,骉,biāo,running; herd of horses,馬,187.6,9,,6924
 7163,恝,jiá,carefree; indifferent manner; without sorrow,心,61.6,10,,6925
@@ -6949,11 +6949,11 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 10432,埇,yǒng,name of bridge,土,32.7,10,,6948
 10433,莰,kǎn,"bornane, camphane",艸,140.7,10,,6949
 7614,茝,chǎi,(archaic) an aromatic grass,艸,140.7,10,,6950
-10434,𬜯,liǎng,name of a variety of grass,艸,140.7,11,,6951
+10434,𬜯,liǎng,name of a variety of grass,艸,140.7,10,,6951
 10435,鄀,ruò,state in Henan province,邑,163.9,10,,6952
 6286,莶,xiān,vine,艸,140.7,10,,6953
 10436,莝,cuò,to chop straw fine for animals,艸,140.7,10,,6954
-9764,䓖,qióng,"(simplified form of 藭) Cnidium officinale, a kind of medicinal herb",艸,140.7,13,,6955
+9764,䓖,qióng,"(simplified form of 藭) Cnidium officinale, a kind of medicinal herb",艸,140.7,10,,6955
 9902,莙,jūn,species of water plant,艸,140.7,10,,6956
 10437,栻,shì,tree,木,75.6,10,,6957
 4832,桠,yā,the forking branch of a tree,木,75.6,10,,6958
@@ -7122,17 +7122,17 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 9117,萚,tuò,falling leaves and barks,艸,140.16,11,,7121
 6532,菥,xī,pennycress,艸,140.8,11,,7122
 7973,莿,cì,thorn,艸,140.8,11,,7123
-10543,䓫,qí,"name of a mountain, in Taiwan Province",艸,140.8,14,,7124
+10543,䓫,qí,"name of a mountain, in Taiwan Province",艸,140.8,11,,7124
 10544,勚,yì,work hard; belabored; toil,力,19.12,11,,7125
-10545,䓬,zhuó,(chemistry) tropylium ion,艸,140.8,14,,7126
+10545,䓬,zhuó,(chemistry) tropylium ion,艸,140.8,11,,7126
 6375,萆,bì,the castor-oil plant also used for other plants,艸,140.8,11,,7127
 7870,菂,dì,lotus seeds,艸,140.8,11,,7128
 7368,菍,niè,,艸,140.8,11,,7129
 10546,菼,tǎn,rush or sedge,艸,140.8,11,,7130
 10547,萣,dìng,see 茄萣[Qie2 ding4],艸,140.8,11,,7131
-10548,䓨,yīng,(simplified form of 罃) long-necked bottle; an earthenware jar with a small mouth and two or four ears,艸,140.8,14,,7132
+10548,䓨,yīng,(simplified form of 罃) long-necked bottle; an earthenware jar with a small mouth and two or four ears,艸,140.8,11,,7132
 7469,菉,lù,the green bamboo; greenish bamboo,艸,140.8,11,,7133
-10549,䓛,qū,"molecular formula (C18H12), to brush",艸,140.8,14,,7134
+10549,䓛,qū,"molecular formula (C18H12), to brush",艸,140.8,11,,7134
 10550,梼,táo,block of wood; blockhead; stupid,木,75.7,11,,7135
 10551,梽,zhì,place name in Hunan,木,75.7,11,,7136
 10552,桲,po,quince,木,75.7,11,,7137
@@ -7150,7 +7150,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 9069,硊,wěi,"the name of a place in Wuhu county, Anhui province",石,112.6,11,,7149
 10561,硍,xiàn,strike,石,112.6,11,,7150
 10562,勔,miǎn,"endeavor, make effort; urge",力,19.9,11,,7151
-8752,䴕,liè,a woodpecker,鳥,196.6,17,,7152
+8752,䴕,liè,a woodpecker,鳥,196.6,11,,7152
 6851,龁,hé,"gnaw, bite, nibble",齒,211.3,11,,7153
 10563,逴,chuō,"argue, quarrel, squabble; far",辵,162.8,11,,7154
 7253,唪,fěng,"to recite, to intone or chant",口,30.8,11,,7155
@@ -7178,7 +7178,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 10578,𫓯,jī,,金,167.6,11,,7177
 10579,𫟹,hóng,trigger,金,167.6,11,,7178
 6793,铕,yǒu,europium,金,167.6,11,,7179
-10580,𫟼,dá,darmstadtium (chemistry),金,167.7,12,,7180
+10580,𫟼,dá,darmstadtium (chemistry),金,167.7,11,,7180
 6488,铖,chéng,person's name,金,167.6,11,,7181
 10581,铘,yé,sword,金,167.7,11,,7182
 7035,铚,zhì,a sickle,金,167.6,11,,7183
@@ -7222,7 +7222,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 10603,庼,qǐng,room,广,53.11,11,,7221
 7254,庳,bì,a low-built house,广,53.8,11,,7222
 10604,痓,chì,"(TCM) wind-related disease characterized by spasms, convulsions and stiffness",疒,104.6,11,,7223
-9020,䴔,jiāo,the fishing cormorant,鳥,196.6,17,,7224
+9020,䴔,jiāo,the fishing cormorant,鳥,196.6,11,,7224
 10605,竫,jìng,,立,117.8,11,,7225
 10606,堃,kūn,compliance; obedience; female,土,32.8,11,,7226
 5242,阌,wén,"wen xiang, Henan province",門,169.8,11,,7227
@@ -7258,7 +7258,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 7992,艴,fú,the countenance changing,色,139.5,11,,7257
 10629,弸,péng,a bow stretched to the full; tensely drawn,弓,57.8,11,,7258
 10630,弶,jiàng,a snare,弓,57.8,11,,7259
-10631,𬯎,tuí,to fall in ruins; to collapse,阜,170.9,12,,7260
+10631,𬯎,tuí,to fall in ruins; to collapse,阜,170.9,11,,7260
 7256,隃,shù,to exceed; a state in Shanxi province,阜,170.9,11,,7261
 10632,婞,xìng,hate,女,38.8,11,,7262
 10633,娵,jū,star,女,38.8,11,,7263
@@ -7463,7 +7463,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 10766,瑓,liàn,,玉,96.9,13,,7462
 10767,瑅,tí,,玉,96.9,13,,7463
 10768,瑆,xīng,,玉,96.9,13,,7464
-8771,䴖,jīng,a kind of water bird,鳥,196.8,19,,7465
+8771,䴖,jīng,a kind of water bird,鳥,196.8,13,,7465
 10769,瑖,duàn,,玉,96.9,13,,7466
 10770,瑝,huáng,,玉,96.9,13,,7467
 10771,瑔,quán,jade; shell,玉,96.9,13,,7468
@@ -7511,10 +7511,10 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 7769,鄠,hù,county in Shanxi province,邑,163.11,13,,7510
 7766,辒,wēn,hearse,車,159.9,13,,7511
 10799,𬨎,yóu,"light carriage; trifling, light",車,159.9,13,,7512
-10800,𫐓,bù,"outer rim of a wheel, felly",車,159.9,10,,7513
+10800,𫐓,bù,"outer rim of a wheel, felly",車,159.9,13,,7513
 5134,龆,tiáo,lose baby teeth and get adult teeth,齒,211.5,13,,7514
 7627,觜,zī,beak,角,148.6,13,,7515
-10801,䣘,táng,"(ancient form of 堂) a hall, an office; a reception room, a court of justice",邑,163.11,14,,7516
+10801,䣘,táng,"(ancient form of 堂) a hall, an office; a reception room, a court of justice",邑,163.11,13,,7516
 10802,暕,jiǎn,bright (light),日,72.9,13,,7517
 8004,鹍,kūn,a bird resembling the crane,鳥,196.8,13,,7518
 10803,𫫇,è,nastiness; nauseate: sickening,口,30.10,13,,7519
@@ -7558,7 +7558,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 6882,鲉,yóu,scorpionfish,魚,195.5,13,,7557
 7344,鲊,zhǎ,minced and salted fish; to preserve,魚,195.5,13,,7558
 6234,鲌,bà,common bleak (Alburnus alburnus); various other freshwater fish,魚,195.5,13,,7559
-8750,䲟,yìn,"(simplified form of 鮣) a kind of fish, live in the ocean, dark brown color with two white vertical marks; flat shaped head",魚,195.5,16,,7560
+8750,䲟,yìn,"(simplified form of 鮣) a kind of fish, live in the ocean, dark brown color with two white vertical marks; flat shaped head",魚,195.5,13,,7560
 10817,𬶋,jū,"gudgeon (Gobio gobio, a small freshwater fish, or any of various similar or related species)",魚,195.5,13,,7561
 10818,𬶍,tuó,snakefish,魚,195.5,13,,7562
 6623,鲏,pí,Spanish mackerel,魚,195.5,13,,7563
@@ -7620,7 +7620,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 6560,缞,cuī,sackcloth worn on breast during,糸,120.10,13,,7619
 10854,耤,jí,plough,耒,127.8,14,,7620
 10855,瑧,zhēn,(literary) a kind of jade; Taiwan pr. [jin1],玉,96.10,14,,7621
-10856,𫞩,mén,reddish,玉,96.11,15,,7622
+10856,𫞩,mén,reddish,玉,96.11,14,,7622
 10857,瑨,jìn,jade look alike stone,玉,96.10,14,,7623
 10858,瑱,zhèn,a gem used as ear plug; a jade earring,玉,96.10,14,,7624
 5936,瑷,ài,fine quality jade,玉,96.10,14,,7625
@@ -7661,12 +7661,12 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 10881,䃎,zhà,name of a place (usually to be used in naming a place) (interchangeable 砟) small piece of coal,石,112.9,14,,7660
 10882,𬒗,lán,,石,112.9,14,,7661
 10883,碨,wèi,millstone,石,112.9,14,,7662
-10884,𥔲,è,,石,112.10,15,,7663
+10884,𥔲,è,,石,112.10,14,,7663
 10885,碹,xuàn,,石,112.9,14,,7664
 6363,碥,biǎn,"steep, protruding rocks in rapids",石,112.9,14,,7665
 6368,劂,jué,chisel for engraving; engrave,刀,18.12,14,,7666
 10886,𫚖,cǐ,fish,魚,195.6,14,,7667
-7526,䴗,jú,a shrike,鳥,196.9,20,,7668
+7526,䴗,jú,a shrike,鳥,196.9,14,,7668
 4577,夥,huǒ,companion; partner; assistant,夕,36.11,14,,7669
 6705,瞍,sǒu,blind; no pupil in the eye,目,109.10,14,,7670
 8523,鹖,hé,"crossbill, species of nightingale",鳥,196.9,14,,7671
@@ -7676,7 +7676,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 10888,幖,biāo,,巾,50.11,14,,7675
 10889,嶍,xí,a mountain in Yúnnán,山,46.11,14,,7676
 10890,圙,lüè,used in 圐圙[ku1 lu:e4],囗,31.11,14,,7677
-10891,𨱏,dā,technetium,金,167.10,15,,7678
+10891,𨱏,dā,technetium,金,167.10,14,,7678
 4201,锺,zhōng,"cup, glass, goblet; surname",金,167.9,14,,7679
 5940,锼,sōu,carve,金,167.9,14,,7680
 7316,锽,huáng,weapon,金,167.9,14,,7681
@@ -7734,7 +7734,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 10918,慬,qín,brave; cautious; sad,心,61.11,14,,7733
 6076,窬,yú,a small door or window; a hole in the wall to cut through a wall,穴,116.9,14,,7734
 5870,窭,jù,"poor, impoverished",穴,116.9,14,,7735
-10919,㮾,lǎng,a place in today's Hunan Province,木,75.11,15,,7736
+10919,㮾,lǎng,a place in today's Hunan Province,木,75.11,14,,7736
 10920,𬤝,huì,,言,149.12,14,,7737
 10921,褕,yú,shirt,衣,145.9,14,,7738
 6845,禛,zhēn,to receive blessings in a sincere spirit,示,113.10,14,,7739
@@ -7793,7 +7793,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 6574,儇,xuān,"clever, nimble",人,9.13,15,,7792
 10957,皞,hào,"bright, brilliant",白,106.10,15,,7793
 10958,皛,xiǎo,,白,106.10,15,,7794
-6933,䴘,tī,a kind of bird,鳥,196.10,21,,7795
+6933,䴘,tī,a kind of bird,鳥,196.10,15,,7795
 8532,艎,huáng,fast boat,舟,137.9,15,,7796
 5560,艏,shǒu,bow of a ship,舟,137.9,15,,7797
 7402,鹟,wēng,flycatcher,鳥,196.10,15,,7798
@@ -7852,7 +7852,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 10986,𥕢,cáo,place name in Hunan province,石,112.11,16,,7851
 7711,磜,qì,(used in place names),石,112.10,16,,7852
 10987,豮,fén,castrate pig,豕,152.9,16,,7853
-10988,𫟦,suì,decoration on carriage,車,159.13,17,,7854
+10988,𫟦,suì,decoration on carriage,車,159.13,16,,7854
 10989,𬺈,yǐ,bite,齒,211.8,16,,7855
 10990,𫠜,ní,teeth grown in old age,齒,211.8,16,,7856
 5836,鹾,cuó,salty; salt,鹵,197.9,16,,7857
@@ -7871,7 +7871,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 11001,𪩘,yǎn,"summit, peak",山,46.13,16,,7870
 11002,嶦,zhān,,山,46.13,16,,7871
 11003,𬭬,huì,,金,167.11,16,,7872
-11004,𨱑,huáng,bell,金,167.12,17,,7873
+11004,𨱑,huáng,bell,金,167.12,16,,7873
 11005,𬭯,piě,"(same as 鐅) the blade or edge of a spade, an open-lidded shallow pan used to boil salt",金,167.11,16,,7874
 11006,馞,bó,,香,186.7,16,,7875
 9039,穄,jì,panicled millet,禾,115.11,16,,7876
@@ -7934,7 +7934,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 8509,瞵,lín,to stare at,目,109.12,17,,7933
 6984,蹐,jí,take short steps,足,157.10,17,,7934
 11041,蟏,xiāo,a kind of spider with long legs,虫,142.11,17,,7935
-11042,㘎,hǎn,(simplified form) the roars of a tiger,口,30.15,18,,7936
+11042,㘎,hǎn,(simplified form) the roars of a tiger,口,30.15,17,,7936
 11043,𬭳,xǐ,seaborgium (chemistry),金,167.12,17,,7937
 7837,镤,pú,protactinium (Pa),金,167.12,17,,7938
 11044,𬭶,hēi,hassium (chemistry),金,167.12,17,,7939
@@ -7958,7 +7958,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 6017,艚,cáo,ship,舟,137.11,17,,7957
 11052,𬸪,fán,water-hen; gallinula,鳥,196.12,17,,7958
 6347,谿,xī,"valley, gorge; mountain stream",谷,150.10,17,,7959
-9713,䲠,chūn,(simplified form 鰆) a kind of fish; long and flat; silver-gray with dark color dots and cross-grained strips,魚,195.9,20,,7960
+9713,䲠,chūn,(simplified form 鰆) a kind of fish; long and flat; silver-gray with dark color dots and cross-grained strips,魚,195.9,17,,7960
 11053,𬶟,là,,魚,195.9,17,,7961
 8391,鲾,bī,"the ponyfishes, aka slipmouths (Leiognathidae, a family of fishes in the order Perciformes); Taiwan pr. [bi4]",魚,195.10,17,,7962
 11054,𬶠,liàn,a herring,魚,195.9,17,,7963
@@ -7998,7 +7998,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 11070,蹢,dí,hoof; a falter; to hesitate,足,157.11,18,,7997
 11071,蹜,sù,walk carefully,足,157.11,18,,7998
 6949,蟫,yín,silverfish,虫,142.12,18,,7999
-11072,䗴,tíng,,虫,142.13,19,,8000
+11072,䗴,tíng,,虫,142.13,18,,8000
 11073,嚚,yín,"argumentative, talkative",口,30.15,18,,8001
 11074,髃,yú,shoulder bone,骨,188.9,18,,8002
 7462,镮,huán,metal ring; measure of currency,金,167.13,18,,8003
@@ -8012,7 +8012,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 6596,鼩,qú,shrew,鼠,208.5,18,,8011
 11076,皦,jiǎo,"bright white; bright, clear",白,106.13,18,,8012
 7348,臑,nào,soft,肉,130.14,18,,8013
-11077,䲢,téng,(simplified form of 鰧) a kind of fish; stout; bluish gray color; big flat head; big mouth and small eyes; usually stay in the bottom of the shallow sea; half bured in the muddy sand,魚,195.10,21,,8014
+11077,䲢,téng,(simplified form of 鰧) a kind of fish; stout; bluish gray color; big flat head; big mouth and small eyes; usually stay in the bottom of the shallow sea; half bured in the muddy sand,魚,195.10,18,,8014
 6602,鳑,páng,several species of small carp,魚,195.10,18,,8015
 8077,鳒,jiān,big-mouthed flounder,魚,195.10,18,,8016
 5869,鹱,hù,"(bound form) bird of the Procellariidae family, which includes shearwaters, gadfly petrels etc",鳥,196.14,18,,8017
@@ -8027,8 +8027,8 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 11084,瀍,chán,river in Henan province,水,85.15,18,,8026
 11085,瀌,biāo,plenty,水,85.15,18,,8027
 11086,襜,chān,flutter; shaking or vibrating,衣,145.13,18,,8028
-7074,䴙,pì,a kind of bird resembling the duck; much smaller,鳥,196.13,24,,8029
-11087,𬙊,mò,cord,糸,120.15,17,,8030
+7074,䴙,pì,a kind of bird resembling the duck; much smaller,鳥,196.13,18,,8029
+11087,𬙊,mò,cord,糸,120.15,18,,8030
 11088,嚭,pǐ,"mound, lump; stealthily",口,30.16,19,,8031
 11089,㰀,lí,a kind of tree,木,75.15,19,,8032
 11090,鬷,zōng,pot,鬲,193.9,19,,8033

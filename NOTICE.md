@@ -38,3 +38,12 @@ Unicode License V3 — see `data/unihan/LICENSE`.
 `data/gsc/gsc_level_{1,2,3}.txt` are copied from ben-hua/general_standard_chinese
 (Apache-2.0) — see `data/gsc/LICENSE`. The character table itself is a 2013 State
 Council gazette, an official document.
+
+## Standard Stroke-Order Table
+
+`data/stroke-order/汉字笔顺表_通用规范汉字8105.tsv`, and the `stroke_count` values taken
+from it, derive from 《通用规范汉字笔顺规范》 (GF 0023-2020), the official stroke-order
+standard issued by China's Ministry of Education and State Language Commission — a
+government document. The transcription was obtained from the chinese-typing-practice.com
+repository and carries no explicit open-source license of its own; see
+`data/stroke-order/README.md`.

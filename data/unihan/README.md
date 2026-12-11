@@ -12,4 +12,4 @@
 
 许可：Unicode License V3，Unicode, Inc.，全文见同目录的 `LICENSE`。再分发本文件或由它派生的数据时，须附上这份版权与许可声明。
 
-`build.py` 怎样用这些字段补齐成品的空值，见根目录的 [README](../../README.md)。
+`build.py` 怎样用这些字段补齐成品的空值，见根目录的 [README](../../README.md)。其中 `kTotalStrokes` 只在笔顺表缺字时作兜底：成品的笔画数以《通用规范汉字笔顺规范》笔顺表为准。

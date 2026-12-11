@@ -7,6 +7,7 @@
 - data/unihan/unihan-18.0.0.tsv：fetch_unihan.py 从 Unihan 18.0.0 抽出的 4 个字段。
 - data/hsk30/hsk30-chars.json：HSK 3.0 认读字表，每个字所在的级别。
 - data/cedict/cedict-<日期>.tsv：fetch_cccedict.py 从 CC-CEDICT 抽出的单字释义。
+- data/stroke-order/汉字笔顺表_通用规范汉字8105.tsv：《通用规范汉字笔顺规范》（GF 0023-2020）的笔顺表，笔画数的来源。
 - data/gsc/gsc_level_{1,2,3}.txt：官方三份字表。
 
 处理
@@ -15,10 +16,11 @@
 - 只给空着的单元格补值，原始抓取里已有的值一律不动：
     pinyin        ← kMandarin 的第一个读音
     definition    ← kDefinition
-    stroke_count  ← kTotalStrokes
     radical_code  ← kRSUnicode 的主值：去掉表示简化字形的撇号，剩余笔画数为负时记 0
     radical       ← 部首号对应的部首字，沿用原始数据里「部首号 → 部首字」的对应关系
   之后 definition 还空着的，用 CC-CEDICT 的单字释义补（合并规则见 fetch_cccedict.py）。
+- stroke_count 整列改用《通用规范汉字笔顺规范》笔顺表的笔画数；笔顺表的总表序号就是 GSC 序号，
+  两者对不上则报错。笔顺表里没有的字才沿用 Unihan 的 kTotalStrokes 或原始抓取的值。
 - frequency_rank：不在 Jun Da 字频表里的字没有真实名次，按 GSC 序号从 10000 起顺次编配合成名次。
   合成名次只为让使用者能完整排序，排在全部真实名次（最大 9,933）之后。
 - hsk_level 整列换成 HSK 3.0 认读字表的等级：1–6，七—九级记 7-9，不在字表里的字留空。
@@ -44,6 +46,7 @@ UNIHAN_TSV = ROOT / 'data' / 'unihan' / 'unihan-18.0.0.tsv'
 GSC_DIR = ROOT / 'data' / 'gsc'
 HSK30_JSON = ROOT / 'data' / 'hsk30' / 'hsk30-chars.json'
 CEDICT_DIR = ROOT / 'data' / 'cedict'
+STROKE_TSV = ROOT / 'data' / 'stroke-order' / '汉字笔顺表_通用规范汉字8105.tsv'
 OUT_CSV = ROOT / 'gsc_db.csv'
 OUT_JSON = ROOT / 'gsc_db.json'
 
@@ -191,7 +194,11 @@ def unihan_radical_code(value):
 
 
 def fill_unihan(rows, unihan):
-  """用 Unihan 给空着的单元格补值，返回新的行。传入的行不改。"""
+  """用 Unihan 给空着的单元格补值，返回新的行。传入的行不改。
+
+  stroke_count 在这里只是兜底：成品最终以《通用规范汉字笔顺规范》笔顺表为准（见 apply_stroke_counts），
+  笔顺表里没有的字才用得上这里的值。
+  """
   radical_of = radical_chars(rows)
   filled = [dict(row) for row in rows]
   for row in filled:
@@ -247,6 +254,44 @@ def fill_cedict(rows, definitions):
   for row in filled:
     if not row['definition'] and row[CHAR_FIELD] in definitions:
       row['definition'] = definitions[row[CHAR_FIELD]]
+  return filled
+
+
+def read_stroke_table():
+  """读《通用规范汉字笔顺规范》笔顺表，返回 字 → (笔画数, 总表序号)。"""
+  if not STROKE_TSV.is_file():
+    raise BuildError(f'缺少 {STROKE_TSV.relative_to(ROOT)}')
+  table = {}
+  with STROKE_TSV.open(encoding='utf-8-sig', newline='') as handle:
+    reader = csv.DictReader(handle, delimiter='\t')
+    missing = [name for name in ('汉字', '总表序号', '笔画数') if name not in (reader.fieldnames or [])]
+    if missing:
+      raise BuildError(f'{STROKE_TSV.name} 缺少列：{"、".join(missing)}')
+    for row in reader:
+      char, number, strokes = row['汉字'], row['总表序号'], row['笔画数']
+      if len(char) != 1 or not number.isdigit() or not strokes.isdigit():
+        raise BuildError(
+          f'{STROKE_TSV.name} 有一行格式不对：汉字 {char!r}、总表序号 {number!r}、笔画数 {strokes!r}'
+        )
+      if char in table:
+        raise BuildError(f'{STROKE_TSV.name} 里 {char} 出现了多次')
+      table[char] = (strokes, int(number))
+  return table
+
+
+def apply_stroke_counts(rows, table):
+  """stroke_count 整列改用笔顺表的值，表里没有的字保留原值。传入的行不改。
+
+  笔顺表的总表序号就是 GSC 序号，对不上说明两份数据有问题，直接报错。
+  """
+  filled = [dict(row) for row in rows]
+  for row in filled:
+    entry = table.get(row[CHAR_FIELD])
+    if not entry:
+      continue
+    if entry[1] != int(row[GSC_FIELD]):
+      raise BuildError(f'{row[CHAR_FIELD]} 在笔顺表里的序号是 {entry[1]}，这里是 {row[GSC_FIELD]}')
+    row['stroke_count'] = entry[0]
   return filled
 
 
@@ -342,6 +387,10 @@ def print_summary(raw, rows, definition_fills):
     f'{level} {sum(1 for row in rows if row["hsk_level"] == level):,}' for level in HSK_LEVELS
   ))
   print(f'definition 的补值：Unihan 18.0.0 补 {definition_fills[0]:,}，CC-CEDICT 补 {definition_fills[1]:,}')
+  print(
+    'stroke_count 取自《通用规范汉字笔顺规范》笔顺表：与原始抓取不同的 '
+    f'{sum(1 for before, after in zip(raw, rows) if before["stroke_count"] != after["stroke_count"]):,} 处'
+  )
 
 
 def main():
@@ -366,7 +415,7 @@ def main():
   try:
     after_unihan = fill_unihan(raw, read_unihan())
     after_cedict = fill_cedict(after_unihan, read_cedict())
-    rows = rank_unranked(apply_hsk30(after_cedict, read_hsk30()))
+    rows = rank_unranked(apply_stroke_counts(apply_hsk30(after_cedict, read_hsk30()), read_stroke_table()))
     errors = validate(rows, gsc)
     if errors:
       raise BuildError('处理后的数据没有通过校验：' + '；'.join(errors[:5]))
