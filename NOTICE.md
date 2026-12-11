@@ -31,7 +31,7 @@ Its MIT notice is retained in `licenses/hanziDB-MIT.txt`.
 
 ## Unihan
 
-`data/unihan/unihan-18.0.0.tsv`, and the values filled from it, are derived from
+`data/unihan/unihan-18.0.0.tsv`, and the values taken from it, are derived from
 the Unicode Character Database (Unihan 18.0.0). Copyright © 1991-2026 Unicode, Inc.
 Unicode License V3 — see `data/unihan/LICENSE`.
 

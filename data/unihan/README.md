@@ -13,4 +13,4 @@
 
 许可：Unicode License V3，Unicode, Inc.，全文见同目录的 `LICENSE`。再分发本文件或由它派生的数据时，须附上这份版权与许可声明。
 
-`build.py` 怎样用这些字段补齐成品的空值，见根目录的 [README](../../README.md)。其中 `kTotalStrokes` 只在笔顺表缺字时作兜底：成品的笔画数以《通用规范汉字笔顺规范》笔顺表为准。三个异体关系字段只用来给没有释义的字标注「variant of X」或「traditional form of X」。
+`build.py` 怎样用这些字段，见根目录的 [README](../../README.md)。`kRSUnicode` 决定成品全部行的 `radical_code`、`radical`：主值原样保留撇号。`kTotalStrokes` 只在笔顺表缺字时作兜底：GSC 内的笔画数以《通用规范汉字笔顺规范》笔顺表为准。三个异体关系字段只用来给没有释义的字标注「variant of X」或「traditional form of X」。

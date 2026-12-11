@@ -38,7 +38,7 @@ License: CC BY 4.0
 | `data/gsc/gsc_level_{1,2,3}.txt` | 8,105 | 官方三份字表，用来逐字校验；见 [data/gsc/README.md](data/gsc/README.md) |
 | `data/cedict/cedict-derived-characters.txt` | 321 | 释义取自 CC-CEDICT 的字，由 `build.py` 生成，NOTICE.md 引用它 |
 | `hanzidb.py`、`fetch_*.py` | | 抓取脚本；`hanzidb.py` 是两个 hanziDB.org 抓取脚本共用的解析模块 |
-| `build.py` | | 不联网：校验原始抓取，追加 GSC 外的字，用 Unihan 和 CC-CEDICT 补空字段，把 HSK 级别换成 3.0 版，GSC 内的笔画数改用官方笔顺规范，编配合成的字频名次，写出成品 |
+| `build.py` | | 不联网：校验原始数据，追加 GSC 外的字，用 Unihan 和 CC-CEDICT 补空字段，把 HSK 级别换成 3.0 版，GSC 内的笔画数改用官方笔顺规范，部首改用 Unihan 的 kRSUnicode，编配合成的字频名次，写出成品 |
 | `LICENSE`、`NOTICE.md`、`licenses/` | | 许可：CC BY 4.0 全文；CC-CEDICT 派生部分的声明；上游的 MIT 声明 |
 
 ## 数据
@@ -54,7 +54,7 @@ License: CC BY 4.0
 |---|---|---|---|
 | `pinyin` | 11,060 | 2 | 原始抓取 10,910，Unihan 补 150；裏、秊 两个字两处都没有 |
 | `definition` | 10,109 | 953 | 原始数据 9,233，Unihan 补 554，CC-CEDICT 补 321，按异体关系补 1；其余各处都没有（GSC 内 180，GSC 外 773） |
-| `radical`、`radical_code` | 11,062 | 0 | 原始抓取 10,924，Unihan 补 138 |
+| `radical`、`radical_code` | 11,062 | 0 | 整列取自 Unihan 18.0.0 的 kRSUnicode |
 | `stroke_count` | 11,062 | 0 | GSC 内整列取自《通用规范汉字笔顺规范》笔顺表；GSC 外是 hanziDB.org 的原值 |
 | `hsk_level` | 3,088 | 7,974 | 整列取自 HSK 3.0 认读字表；GSC 外的字都不在字表里 |
 | `frequency_rank` | 11,062 | 0 | 9,933 个真实名次（GSC 内 6,976，GSC 外 2,957），1,129 个合成名次 |
@@ -69,14 +69,12 @@ License: CC BY 4.0
 
 ### 空字段是怎么补的
 
-`build.py` 只给空着的单元格补值，原始抓取里已有的值一律不动。下表各列与原始数据相比多出的值都来自 Unihan 18.0.0，另有 321 个释义来自 CC-CEDICT、1 个按 Unihan 的异体关系补；笔画数和字频名次不在此列，另见下文：
+`build.py` 只给空着的单元格补值，原始抓取里已有的值一律不动。下表各列与原始数据相比多出的值都来自 Unihan 18.0.0，另有 321 个释义来自 CC-CEDICT、1 个按 Unihan 的异体关系补；部首、笔画数和字频名次不在此列，另见下文：
 
 | 列 | 取自 Unihan 18.0.0 的 | 规则 |
 |---|---|---|
 | `pinyin` | `kMandarin` | 第一个读音 |
 | `definition` | `kDefinition` | 原样 |
-| `radical_code` | `kRSUnicode` | 主值；去掉表示简化字形的撇号，剩余笔画数为负时记 0 |
-| `radical` | — | 部首号对应的部首字，沿用原始数据里「部首号 → 部首字」的对应关系，所以是部首的传统形（言、金、馬、魚…） |
 
 Unihan 18.0.0 也没有释义的，用 CC-CEDICT 的单字条目补，共 321 个（GSC 内 167，GSC 外 154）：一个字的释义来自以它为繁体或简体的全部单字词条，按顺序用「; 」连接，去掉量词信息，「繁|简[拼音]」写成「简[拼音]」，详见 [data/cedict/README.md](data/cedict/README.md)。再没有的，按 Unihan 的异体关系记成「variant of X」或「traditional form of X」，X 必须已有释义，这样的有 1 个。其余 953 字保持为空：这一列只收英文释义，这些字在 hanziDB.org、Unihan 18.0.0、CC-CEDICT 里都没有英文释义（English Wiktionary 的词条也基本没有释义），不用其他语种的释义代替。
 
@@ -100,6 +98,21 @@ hanziDB.org 的按字频列表共 9,933 字，其中 6,976 个在 GSC 内，2,95
 
 GSC 内的 8,105 字，`stroke_count` 整列取自《通用规范汉字笔顺规范》（GF 0023-2020）笔顺表的「笔画数」，原始抓取里的值和 Unihan 18.0.0 都不用。原因：hanziDB.org 的原值与规范相比有 38 处不同，Unihan 18.0.0 的 `kTotalStrokes` 与规范相比有 304 处不同，后者连 及、之、巨、瓦 这样的常用字都多算 1 画。`build.py` 用笔顺表的总表序号和本表的 GSC 序号交叉校验，对不上就报错。核对记录见 [data/stroke-order/README.md](data/stroke-order/README.md)。
 
+### radical、radical_code：统一按 Unihan 18.0.0 的 kRSUnicode
+
+这两列整列取自 Unihan 18.0.0 的 `kRSUnicode`，原始数据里的部首不再沿用，因为那是两套口径混在一起的：
+
+- **部首归部**是《康熙字典》的口径。与 kRSUnicode 相比有 109 个字的部首号不同（GSC 内 97 个），如 卫 是 乙（5.2），kRSUnicode 是 卩（26.1）；贞 是 卜（25.4），kRSUnicode 是 贝（154'.2）；巡 是 巛（47.4），kRSUnicode 是 辵（162.3）；亲 是 立（117.4），kRSUnicode 是 亠（8.7）。
+- **部首字写的是繁体**。1,270 个字的 kRSUnicode 带撇号（表示用的是部首的中国简化字形），如 红、贝，原始数据写成 糸、貝，`radical_code` 也不带撇号。
+
+规则：
+
+- `radical_code` 是 kRSUnicode 的主值（有多个值时取第一个），原样保留撇号，如 红 是 `120'.3`、门 是 `169'.0`。剩余笔画数也保留原值，负数不改动（王 是 `96.-1`，肀 是 `129.-2`）。
+- `radical` 是对应的部首字。带一个撇号的写简化的部首字（纟、讠、钅、贝、页……共 23 个），如 红 是 `纟`、贝 是 `贝`；没有撇号的写康熙部首字（一、白、日……），如 的 是 `白`。
+- 两个及以上撇号表示非中国的简化字形（只有 齢 一个，`211''.5`），也写康熙部首字 `齒`。
+
+简化的部首字 Unihan 不直接给，是一张 23 项的对照表（`build.py` 的 `SIMPLIFIED_RADICALS`），每个字在 Unihan 里的 kRSUnicode 都带着对应的「号′」，已逐一核对。康熙部首字由 Unicode 的康熙部首区经兼容分解得到，174 号分解出的是异体「靑」，写作通行的「青」。
+
 ### hsk_level：HSK 3.0
 
 `hsk_level` 整列取自 HSK 3.0 认读字表（`data/hsk30/hsk30-chars.json`），不用原始抓取里的 HSK 2.0 级别。值是该字所在的级别：`1`–`6`；七—九级在大纲里是一档，记作 `7-9`。不在字表里的字留空。
@@ -112,7 +125,7 @@ GSC 内的 8,105 字，`stroke_count` 整列取自《通用规范汉字笔顺规
 
 ### 站点已有的值与 Unihan 18.0.0 不同的地方
 
-原始抓取里站点已经给出的值，有一部分和 Unihan 18.0.0 不一样（以 GSC 内的字统计）：拼音 194 处、笔画数 269 处、部首号 147 处、释义 572 处。拼音、部首号、释义三列，成品保留站点的值，没有用 Unihan 覆盖；GSC 内的笔画数两边都不用，整列取自《通用规范汉字笔顺规范》笔顺表（见上）。
+原始数据里站点已经给出的值，有一部分和 Unihan 18.0.0 不一样（以 GSC 内的字统计）：拼音 194 处、笔画数 269 处、部首号 147 处、释义 572 处。拼音、释义两列，成品保留站点的值，没有用 Unihan 覆盖；GSC 内的笔画数不用站点的值，整列取自《通用规范汉字笔顺规范》笔顺表；部首两列也不用站点的值，整列取自 Unihan 18.0.0 的 kRSUnicode（见上）。
 
 ### 与上游 `hanzi_db` 的关系
 
@@ -126,7 +139,7 @@ GSC 内的 8,105 字，`stroke_count` 整列取自《通用规范汉字笔顺规
 
 - `general_standard_num`：GSC 内是 GSC 全表序号，0001–3500 一级，3501–6500 二级，6501–8105 三级。10000 及以上是 GSC 外的字，按字频名次递增。
 - `frequency_rank`：小于 10000 是 Jun Da 字频名次，10000 及以上是合成名次（见上文）。
-- `radical`、`radical_code`：部首与它的康熙部首号，形如「部首号.除部首外的笔画数」，如 的 是 `白`、`106.3`。
+- `radical`、`radical_code`：部首字与 Unihan 的 kRSUnicode，形如「康熙部首号.除部首外的笔画数」，如 的 是 `白`、`106.3`。部首号后带一个撇号表示用的是部首的中国简化字形，如 红 是 `纟`、`120'.3`，这时 `radical` 写简化的部首字。
 - `definition`：英文释义。以 hanziDB.org 给出的为主，空缺依次用 Unihan 18.0.0、CC-CEDICT 补。
 - `stroke_count`：笔画数。GSC 内取自《通用规范汉字笔顺规范》GF 0023-2020 的笔顺表，GSC 外取自 hanziDB.org。
 - `hsk_level`：HSK 3.0 认读字表的等级，`1`–`6`，七—九级记 `7-9`。

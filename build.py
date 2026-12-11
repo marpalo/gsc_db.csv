@@ -22,10 +22,11 @@
     pinyin        ← kMandarin 的第一个读音
     definition    ← kDefinition；还空着的用 CC-CEDICT 的单字释义（合并规则见 fetch_cccedict.py）；还空着的按
                     Unihan 的异体关系记「variant of X」或「traditional form of X」，X 必须已有释义
-    radical_code  ← kRSUnicode 的主值：去掉表示简化字形的撇号，剩余笔画数为负时记 0
-    radical       ← 部首号对应的部首字，沿用原始数据里「部首号 → 部首字」的对应关系
 - stroke_count：GSC 内的字整列改用《通用规范汉字笔顺规范》笔顺表的笔画数，笔顺表的总表序号就是 GSC 序号，
   两者对不上则报错。笔顺表只覆盖 GSC，表外的字沿用原始抓取的值，为空时用 Unihan 的 kTotalStrokes 补。
+- radical_code、radical：整列改用 Unihan 18.0.0 的 kRSUnicode，原始数据里的部首不再沿用。radical_code 是主值，
+  原样保留撇号（一个撇号表示用的是部首的中国简化字形）；radical 写对应的部首字，带一个撇号的写简化的
+  部首字（纟、讠、钅…），其余写康熙部首字。
 - frequency_rank：不在 Jun Da 字频表里的字没有真实名次，按行序从 10000 起顺次编配合成名次，
   排在全部真实名次（最大 9,933）之后。表外的字都有真实名次。
 - hsk_level 整列换成 HSK 3.0 认读字表的等级：1–6，七—九级记 7-9，不在字表里的字留空。原始抓取里的 HSK 2.0 级别不进成品。
@@ -43,6 +44,7 @@ import io
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -285,8 +287,8 @@ def validate(rows, gsc):
         errors.append(f'{char} 的字频名次 {rank} 与别的字重复')
       seen_ranks.add(rank)
     code = row['radical_code']
-    if bool(row['radical']) != bool(code) or (code and not re.fullmatch(r'\d+\.\d+', code)):
-      errors.append(f'{char} 的部首、部首号是 {row["radical"]!r}、{code!r}，应同时为空，或形如「白」「106.3」')
+    if bool(row['radical']) != bool(code) or (code and not RSUNICODE_VALUE.fullmatch(code)):
+      errors.append(f'{char} 的部首、部首号是 {row["radical"]!r}、{code!r}，应同时为空，或形如「白」「106.3」「纟」「120\'.3」')
     strokes = row['stroke_count']
     if strokes and not re.fullmatch(r'\d+( \d+)*', strokes):
       errors.append(f'{char} 的笔画数是 {strokes!r}，不是数字')
@@ -344,32 +346,13 @@ def read_unihan():
   return table
 
 
-def radical_chars(rows):
-  """从行里读出「部首号 → 部首字」的对应关系。"""
-  chars = {}
-  for row in rows:
-    if row['radical_code']:
-      number = int(row['radical_code'].split('.')[0])
-      if chars.setdefault(number, row['radical']) != row['radical']:
-        raise BuildError(f'部首号 {number} 对应了多个部首字')
-  return chars
-
-
-def unihan_radical_code(value):
-  """kRSUnicode 的值转成成品的部首号：取主值，去掉表示简化字形的撇号，剩余笔画数为负时记 0。"""
-  found = re.fullmatch(r"(\d+)'+\.(-?\d+)", value.split()[0]) if value else None
-  if not found:
-    return ''
-  return f'{int(found.group(1))}.{max(0, int(found.group(2)))}'
-
-
 def fill_unihan(rows, unihan):
   """用 Unihan 给空着的单元格补值，返回新的行。传入的行不改。
 
-  stroke_count 在这里只是兜底：GSC 内的字最终以《通用规范汉字笔顺规范》笔顺表为准（见 apply_stroke_counts），
-  笔顺表里没有的字才用得上这里的值。
+  只补 pinyin、definition、stroke_count。stroke_count 在这里是兜底：GSC 内的字最终以《通用规范汉字笔顺规范》
+  笔顺表为准（见 apply_stroke_counts），笔顺表里没有的字才用得上这里的值。radical、radical_code 不在这里补，
+  整列由 apply_radicals 统一生成。
   """
-  radical_of = radical_chars(rows)
   filled = [dict(row) for row in rows]
   for row in filled:
     entry = unihan.get(row[CHAR_FIELD], {})
@@ -385,12 +368,81 @@ def fill_unihan(rows, unihan):
     strokes = entry.get('kTotalStrokes', '').split()[:1]
     if not row['stroke_count'] and strokes and strokes[0].isdigit():
       row['stroke_count'] = strokes[0]
+  return filled
 
-    code = unihan_radical_code(entry.get('kRSUnicode', ''))
-    radical = radical_of.get(int(code.split('.')[0])) if code else None
-    if not row['radical_code'] and not row['radical'] and radical:
-      row['radical_code'] = code
-      row['radical'] = radical
+
+# 214 个康熙部首字。康熙部首区（U+2F00 起）的每个字符做 NFKC 兼容分解，得到对应的统一汉字；
+# 174 号分解得到的是异体「靑」，通行写法是「青」。
+KANGXI_RADICALS = [unicodedata.normalize('NFKC', chr(0x2F00 + index)) for index in range(214)]
+KANGXI_RADICALS[173] = '青'
+
+# kRSUnicode 里带一个撇号的部首号，以及它们在中国简化字形下写的部首字。
+# Unihan 只给部首号和撇号，不给部首字；表里每个字在 Unihan 里的 kRSUnicode 都带着「号′.0」，已逐一核对。
+SIMPLIFIED_RADICALS = {
+  120: '纟',
+  147: '见',
+  149: '讠',
+  154: '贝',
+  159: '车',
+  167: '钅',
+  168: '长',
+  169: '门',
+  178: '韦',
+  181: '页',
+  182: '风',
+  183: '飞',
+  184: '饣',
+  187: '马',
+  195: '鱼',
+  196: '鸟',
+  197: '卤',
+  199: '麦',
+  205: '黾',
+  210: '齐',
+  211: '齿',
+  212: '龙',
+  213: '龟',
+}
+RSUNICODE_VALUE = re.compile(r"(\d+)('*)\.(-?\d+)")
+
+
+def radical_number(code):
+  """部首号里的数字部分，不计撇号；空串返回空串。"""
+  found = RSUNICODE_VALUE.fullmatch(code)
+  return found.group(1) if found else ''
+
+
+def radical_of(code):
+  """kRSUnicode 的一个值 → 对应的部首字。
+
+  部首号后一个撇号表示用的是部首的中国简化字形，写简化的部首字（纟、讠、钅…）；没有撇号写康熙部首字；
+  两个及以上撇号是非中国的简化字形，也写康熙部首字。剩余笔画数可能为负，如 王 是 96.-1，原样保留。
+  """
+  found = RSUNICODE_VALUE.fullmatch(code)
+  if not found:
+    raise BuildError(f'kRSUnicode 的值无法解析：{code!r}')
+  number = int(found.group(1))
+  if not 1 <= number <= len(KANGXI_RADICALS):
+    raise BuildError(f'kRSUnicode 的值 {code!r} 的部首号超出 1–214')
+  if found.group(2) == "'":
+    if number not in SIMPLIFIED_RADICALS:
+      raise BuildError(f'部首 {number} 的简化字形还没有登记部首字：{code!r}')
+    return SIMPLIFIED_RADICALS[number]
+  return KANGXI_RADICALS[number - 1]
+
+
+def apply_radicals(rows, unihan):
+  """radical_code、radical 整列改用 Unihan 18.0.0 的 kRSUnicode，返回新的行。传入的行不改。
+
+  radical_code 是 kRSUnicode 的主值，原样保留撇号；radical 是 radical_of 给出的部首字。每个字都必须有 kRSUnicode。
+  """
+  filled = [dict(row) for row in rows]
+  for row in filled:
+    value = unihan.get(row[CHAR_FIELD], {}).get('kRSUnicode', '')
+    if not value:
+      raise BuildError(f'{row[CHAR_FIELD]} 在 Unihan 里没有 kRSUnicode')
+    row['radical_code'] = value.split()[0]
+    row['radical'] = radical_of(row['radical_code'])
   return filled
 
 
@@ -644,7 +696,8 @@ def main():
     raw = raw + outside
     unihan = read_unihan()
     after_unihan = fill_unihan(raw, unihan)
-    after_cedict, derived = fill_cedict(after_unihan, read_cedict())
+    after_radicals = apply_radicals(after_unihan, unihan)
+    after_cedict, derived = fill_cedict(after_radicals, read_cedict())
     after_variants, variant_count = variant_definitions(after_cedict, unihan)
     after_strokes = apply_stroke_counts(apply_hsk30(after_variants, read_hsk30()), read_stroke_table())
     rows = rank_unranked(after_strokes)
@@ -665,6 +718,11 @@ def main():
     f'GSC 外的行里，上游被截断的释义已用现在的抓取补全 {completed:,} 处',
     f'按 Unihan 异体关系补的释义：{variant_count:,} 个',
     f'GSC 外的字里有 HSK 3.0 级别的：{sum(1 for row in rows if not in_table(row) and row["hsk_level"]):,} 个',
+    'radical_code / radical 取自 Unihan 18.0.0 的 kRSUnicode：与原始数据相比，部首号不同的 '
+    f'{sum(1 for before, after in zip(raw, rows) if radical_number(before["radical_code"]) != radical_number(after["radical_code"])):,} 处'
+    f'（不计撇号；其中原始数据没有部首的 {sum(1 for before, after in zip(raw, rows) if not before["radical_code"]):,} 处），'
+    f'radical_code 带撇号的 {sum(1 for row in rows if chr(39) in row["radical_code"]):,} 个，'
+    f'部首字写法不同的 {sum(1 for before, after in zip(raw, rows) if before["radical"] != after["radical"]):,} 处',
   ]
   print_summary(raw, rows, definition_fills, notes)
   if args.check:
