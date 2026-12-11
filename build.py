@@ -19,7 +19,8 @@
     radical_code  ← kRSUnicode 的主值：去掉表示简化字形的撇号，剩余笔画数为负时记 0
     radical       ← 部首号对应的部首字，沿用原始数据里「部首号 → 部首字」的对应关系
   之后 definition 还空着的，用 CC-CEDICT 的单字释义补（合并规则见 fetch_cccedict.py）。
-  frequency_rank 没有来源，不补。
+- frequency_rank：不在 Jun Da 字频表里的字没有真实名次，按 GSC 序号从 10000 起顺次编配合成名次。
+  合成名次只为让使用者能完整排序，排在全部真实名次（最大 9,933）之后。
 - hsk_level 整列换成 HSK 3.0 认读字表的等级：1–6，七—九级记 7-9，不在字表里的字留空。
   原始抓取里的 HSK 2.0 级别不进成品。
 - 写出根目录的 gsc_db.csv 与 gsc_db.json（JSON Lines，空值写 null）。
@@ -64,6 +65,7 @@ GSC_FIELD = 'general_standard_num'
 TIER_SIZES = ((1, 3500), (2, 3000), (3, 1605))
 TIER_NAMES = {1: '一级', 2: '二级', 3: '三级'}
 TOTAL = sum(size for _, size in TIER_SIZES)
+SYNTHETIC_RANK_BASE = 10000
 HSK_LEVELS = ('1', '2', '3', '4', '5', '6', '7-9')
 PINYIN = re.compile(r'[a-züāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜńňǹḿ]+')
 
@@ -273,6 +275,21 @@ def apply_hsk30(rows, levels):
   return [{**row, 'hsk_level': levels.get(row[CHAR_FIELD], '')} for row in rows]
 
 
+def rank_unranked(rows):
+  """给没有字频名次的字编配合成名次：按 GSC 序号从 SYNTHETIC_RANK_BASE 起递增。传入的行不改。
+
+  这些字不在 Jun Da 字频表里。合成名次只为让使用者能完整排序，必须排在全部真实名次之后。
+  调用前行必须已通过 validate（行按 GSC 序号排列）。
+  """
+  real = [int(row[RANK_FIELD]) for row in rows if row[RANK_FIELD]]
+  if real and max(real) >= SYNTHETIC_RANK_BASE:
+    raise BuildError(f'真实字频名次最大是 {max(real):,}，不小于合成名次的起点 {SYNTHETIC_RANK_BASE:,}')
+  filled = [dict(row) for row in rows]
+  for offset, row in enumerate(row for row in filled if not row[RANK_FIELD]):
+    row[RANK_FIELD] = str(SYNTHETIC_RANK_BASE + offset)
+  return filled
+
+
 def render_csv(rows):
   buffer = io.StringIO(newline='')
   writer = csv.DictWriter(buffer, fieldnames=FIELDS, lineterminator='\n')
@@ -303,14 +320,18 @@ def tier_of(number):
 
 def print_summary(raw, rows, definition_fills):
   """调用前行必须已通过 validate。definition_fills 是 (Unihan 补的个数, CC-CEDICT 补的个数)。"""
-  print(f"{'':<6}{'GSC 字数':>12}{'有字频名次':>14}{'无字频名次':>14}")
+  synthetic = [row for row in rows if int(row[RANK_FIELD]) >= SYNTHETIC_RANK_BASE]
+  print(f"{'':<6}{'GSC 字数':>12}{'Jun Da 名次':>15}{'合成名次':>11}")
   totals = [0, 0, 0]
   for tier, _ in TIER_SIZES:
     in_tier = [row for row in rows if tier_of(int(row[GSC_FIELD])) == tier]
-    have = sum(1 for row in in_tier if row[RANK_FIELD])
+    have = sum(1 for row in in_tier if int(row[RANK_FIELD]) < SYNTHETIC_RANK_BASE)
     totals = [totals[0] + len(in_tier), totals[1] + have, totals[2] + len(in_tier) - have]
-    print(f'{TIER_NAMES[tier]:<6}{len(in_tier):>12,}{have:>14,}{len(in_tier) - have:>14,}')
-  print(f"{'合计':<6}{totals[0]:>12,}{totals[1]:>14,}{totals[2]:>14,}")
+    print(f'{TIER_NAMES[tier]:<6}{len(in_tier):>12,}{have:>15,}{len(in_tier) - have:>11,}')
+  print(f"{'合计':<6}{totals[0]:>12,}{totals[1]:>15,}{totals[2]:>11,}")
+  if synthetic:
+    last = max(int(row[RANK_FIELD]) for row in synthetic)
+    print(f'合成名次 {SYNTHETIC_RANK_BASE:,}–{last:,}（{len(synthetic):,} 字，按 GSC 序号递增，不是字频）')
 
   print(f"{'列':<20}{'原始抓取非空':>14}{'成品非空':>11}{'成品为空':>11}")
   for field in FIELDS[1:]:
@@ -324,7 +345,7 @@ def print_summary(raw, rows, definition_fills):
 
 
 def main():
-  parser = argparse.ArgumentParser(description='由原始抓取生成 gsc_db.csv / gsc_db.json：用 Unihan 和 CC-CEDICT 补空字段，HSK 级别换成 3.0 版')
+  parser = argparse.ArgumentParser(description='由原始抓取生成 gsc_db.csv / gsc_db.json：用 Unihan 和 CC-CEDICT 补空字段，HSK 级别换成 3.0 版，无字频的字编配合成名次')
   parser.add_argument('--check', action='store_true', help='只比对，已提交的产物与应有内容不一致时退出码为 1')
   args = parser.parse_args()
 
@@ -345,7 +366,7 @@ def main():
   try:
     after_unihan = fill_unihan(raw, read_unihan())
     after_cedict = fill_cedict(after_unihan, read_cedict())
-    rows = apply_hsk30(after_cedict, read_hsk30())
+    rows = rank_unranked(apply_hsk30(after_cedict, read_hsk30()))
     errors = validate(rows, gsc)
     if errors:
       raise BuildError('处理后的数据没有通过校验：' + '；'.join(errors[:5]))
