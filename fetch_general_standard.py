@@ -22,7 +22,7 @@ from html.parser import HTMLParser
 import build
 
 PAGE_URL = 'http://hanzidb.org/character-list/general-standard?page={}'
-USER_AGENT = 'gsc_db.csv fetch_general_standard.py (https://github.com/1yx/gsc_db.csv)'
+USER_AGENT = 'gsc_db.csv fetch_general_standard.py (https://github.com/marpalo/gsc_db.csv)'
 REQUEST_INTERVAL_SECONDS = 1
 
 

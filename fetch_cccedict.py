@@ -30,7 +30,7 @@ OUT_DIR = ROOT / 'data' / 'cedict'
 OUT_PATTERN = 'cedict-{date}.tsv'
 
 CEDICT_URL = 'https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.txt.gz'
-USER_AGENT = 'gsc_db.csv fetch_cccedict.py (https://github.com/1yx/gsc_db.csv)'
+USER_AGENT = 'gsc_db.csv fetch_cccedict.py (https://github.com/marpalo/gsc_db.csv)'
 ENTRY = re.compile(r'^(\S+)\s+(\S+)\s+\[([^\]]*)\]\s+(/.*)$')
 TRAD_SIMP = re.compile(r'[^|\[\]\s]+\|([^|\[\]\s]+)(\[[^\]]*\])')
 

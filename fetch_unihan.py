@@ -31,7 +31,7 @@ UNIHAN_VERSION = '18.0.0'
 UNIHAN_URL = f'https://www.unicode.org/Public/{UNIHAN_VERSION}/ucd/Unihan.zip'
 UNIHAN_SHA256 = '4c93ea9c1f636451729a840978f1667a53886af37ba854fdcce109721c63d43e'
 FIELDS = ('kMandarin', 'kDefinition', 'kTotalStrokes', 'kRSUnicode')
-USER_AGENT = 'gsc_db.csv fetch_unihan.py (https://github.com/1yx/gsc_db.csv)'
+USER_AGENT = 'gsc_db.csv fetch_unihan.py (https://github.com/marpalo/gsc_db.csv)'
 
 
 class FetchError(Exception):
