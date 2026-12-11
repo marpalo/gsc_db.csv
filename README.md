@@ -78,7 +78,7 @@ License: CC BY 4.0
 | `radical_code` | `kRSUnicode` | 主值；去掉表示简化字形的撇号，剩余笔画数为负时记 0 |
 | `radical` | — | 部首号对应的部首字，沿用原始数据里「部首号 → 部首字」的对应关系，所以是部首的传统形（言、金、馬、魚…） |
 
-Unihan 18.0.0 也没有释义的，用 CC-CEDICT 的单字条目补，共 321 个（GSC 内 167，GSC 外 154）：一个字的释义来自以它为繁体或简体的全部单字词条，按顺序用「; 」连接，去掉量词信息，「繁|简[拼音]」写成「简[拼音]」，详见 [data/cedict/README.md](data/cedict/README.md)。再没有的，按 Unihan 的异体关系记成「variant of X」或「traditional form of X」，X 必须已有释义，这样的有 1 个。其余 953 字保持为空。
+Unihan 18.0.0 也没有释义的，用 CC-CEDICT 的单字条目补，共 321 个（GSC 内 167，GSC 外 154）：一个字的释义来自以它为繁体或简体的全部单字词条，按顺序用「; 」连接，去掉量词信息，「繁|简[拼音]」写成「简[拼音]」，详见 [data/cedict/README.md](data/cedict/README.md)。再没有的，按 Unihan 的异体关系记成「variant of X」或「traditional form of X」，X 必须已有释义，这样的有 1 个。其余 953 字保持为空：这一列只收英文释义，这些字在 hanziDB.org、Unihan 18.0.0、CC-CEDICT 里都没有英文释义（English Wiktionary 的词条也基本没有释义），不用其他语种的释义代替。
 
 ### GSC 外的字：追加在后面，序号从 10000 起
 
@@ -89,7 +89,7 @@ hanziDB.org 的按字频列表共 9,933 字，其中 6,976 个在 GSC 内，2,95
 这些行的 `frequency_rank` 都是真实名次。
 
 - `hsk_level` 为空：这 2,957 个字没有一个出现在 HSK 3.0 认读字表、HSK 3.0 词表或 HSK 2.0 词表里，hanziDB.org 也没给它们 HSK 2.0 级别。补 HSK 3.0 级别的规则对全表生效，只是这里没有可补的。
-- `stroke_count` 沿用 hanziDB.org 的值：《通用规范汉字笔顺规范》笔顺表只覆盖 GSC，这些字在规范里没有条目。hanziDB.org 的计数口径与规范一致——在 GSC 字上与规范 99.5% 一致；在这 2,957 字里与 Unihan 18.0.0 有分歧的 67 个字上，逐个核对都是 hanziDB.org 对、Unihan 18.0.0 多算（如 藥 18、這 10、過 11、與 13）。
+- `stroke_count` 沿用 hanziDB.org 的值：《通用规范汉字笔顺规范》笔顺表只覆盖 GSC，这些字在规范里没有条目。hanziDB.org 的计数口径与规范一致——在 GSC 字上与规范 99.5% 一致；在这 2,957 字里与 Unihan 18.0.0 有分歧的 67 个字上，逐个核对都是 hanziDB.org 对、Unihan 18.0.0 多算（如 藥 18、這 10、過 11、與 13）——所以维持 hanziDB.org 的值，不改用 Unihan 18.0.0。
 - 其余列的补值规则与 GSC 内相同。
 
 ### frequency_rank：合成名次从 10000 起
