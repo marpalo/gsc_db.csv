@@ -8222,7 +8222,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 5919,渖,shěn,"juice; liquid; water; to leak, pour",水,85.8,11,,10115
 5950,禇,zhě,,示,113.9,12,,10116
 5952,續,xù,"continue, carry on; succeed",糸,120.15,21,,10117
-5959,鮈,jū,,魚,195.5,16,,10118
+5959,鮈,jū,"gudgeon (Gobio gobio, a small freshwater fish, or any of various similar or related species)",魚,195.5,16,,10118
 5970,難,nán,"difficult, arduous, hard; unable",隹,172.11,19,,10119
 5971,矇,méng,"stupid, ignorant; blind",目,109.14,18,,10120
 5980,頸,jǐng,"neck, throat",頁,181.7,16,,10121
@@ -8455,7 +8455,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 6777,稓,zuó,,禾,115.8,13,,10348
 6785,粎,chǐ,metre,米,119.4,10,,10349
 6789,钸,bù,plutonium,金,167.5,10,,10350
-6791,譞,xuān,,言,149.13,20,,10351
+6791,譞,xuān,usually used in a name; clever; intelligent,言,149.13,20,,10351
 6792,販,fàn,"peddler, hawker, street merchant",貝,154.4,11,,10352
 6797,迻,yí,to shift; to transfer; to transform,辵,162.6,9,,10353
 6798,釆,biàn,distinguish; KangXi radical 165,釆,165.0,7,,10354
@@ -8480,7 +8480,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 6840,鉀,jiǎ,potassium kalium,金,167.5,13,,10373
 6841,領,lǐng,"neck; collar; lead, guide",頁,181.5,14,,10374
 6843,鸊,pì,Podiceps ruficolus (a kind of duck),鳥,196.13,24,,10375
-6844,鮡,zhào,,魚,195.6,17,,10376
+6844,鮡,zhào,fish of family Sisoridae (Asiatic catfishes),魚,195.6,17,,10376
 6847,謴,gùn,,言,149.11,18,,10377
 6849,鮣,yìn,live sharksucker (Echeneis naucrates),魚,195.5,16,,10378
 6856,阨,è,in distress; adverse; strategic; (Cant.) to swindle,阜,170.4,6,,10379
@@ -8577,7 +8577,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 7015,鐣,zhang,,金,167.12,20,,10470
 7016,齡,líng,age; years,齒,211.5,20,,10471
 7017,莤,sù,,艸,140.7,10,,10472
-7018,鱯,hù,,魚,195.14,24,,10473
+7018,鱯,hù,a species of freshwater catfish,魚,195.14,24,,10473
 7019,缽,bō,earthenware basin; alms bowl,缶,121.5,11,,10474
 7022,鐻,jù,drumstick,金,167.13,21,,10475
 7023,閟,bì,"hide, keep secret; hideaway",門,169.5,13,,10476
@@ -8659,7 +8659,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 7143,鮀,tuó,snakefish,魚,195.5,16,,10552
 7144,鯝,gù,fish guts,魚,195.8,19,,10553
 7145,鰁,quán,name of fish,魚,195.9,20,,10554
-7146,鱤,gǎn,,魚,195.13,24,,10555
+7146,鱤,gǎn,yellowcheek (Elopichthys bambusa),魚,195.13,24,,10555
 7147,郕,chéng,state in Shandong province,邑,163.7,8,,10556
 7149,韻,yùn,rhyme; vowel,音,180.10,19,,10557
 7150,鮄,fú,gurnard,魚,195.5,16,,10558
@@ -8796,7 +8796,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 7376,緒,xù,end of thread; thread,糸,120.8,14,,10689
 7377,脅,xié,ribs; armpits; flank; threaten,肉,130.6,10,,10690
 7378,臒,wò,,肉,130.14,17,,10691
-7379,苿,wèi,,艸,140.5,8,,10692
+7379,苿,wèi,variant of 茉,艸,140.5,8,,10692
 7380,菢,bào,to incubate; to brood; to hatch,艸,140.8,11,,10693
 7381,蔂,léi,"basket, hod",艸,140.11,14,,10694
 7382,藞,lǎ,,艸,140.15,18,,10695
@@ -9020,7 +9020,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 7661,緯,wěi,woof; parallels of latitude,糸,120.9,15,,10913
 7662,脦,de,slovenly,肉,130.7,11,,10914
 7663,臇,juǎn,"fat, rich; a stew of fish",肉,130.13,16,,10915
-7664,臋,tún,,肉,130.13,19,,10916
+7664,臋,tún,old variant of 臀[tun2],肉,130.13,19,,10916
 7665,葍,fú,plant,艸,140.9,12,,10917
 7666,葞,mǐ,,艸,140.9,12,,10918
 7667,葯,yào,orris root; leaf of the iris; medicine,艸,140.9,12,,10919
@@ -9086,7 +9086,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 7736,羺,nóu,,羊,123.14,20,,10979
 7737,腪,yùn,,肉,130.9,13,,10980
 7738,臢,zā,dirty; filthy,肉,130.19,23,,10981
-7740,蓡,shēn,,艸,140.10,13,,10982
+7740,蓡,shēn,variant of 参[shen1],艸,140.10,13,,10982
 7741,蝀,dōng,rainbow,虫,142.8,14,,10983
 7742,詥,hé,,言,149.6,13,,10984
 7743,豀,xī,to quarrel; mean and petty,谷,150.10,17,,10985
@@ -9100,7 +9100,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 7757,菒,gǎo,,艸,140.8,11,,10993
 7758,蓯,cōng,medicinal herb,艸,140.11,14,,10994
 7759,蕝,jué,handful,艸,140.12,15,,10995
-7760,詝,zhǔ,,言,149.5,12,,10996
+7760,詝,zhǔ,wisdom,言,149.5,12,,10996
 7761,謱,lóu,chatter,言,149.11,18,,10997
 7763,踧,cù,"uneasiness, nervousness; level",足,157.8,15,,10998
 7771,鈇,fū,an ax; a hatchet,金,167.4,12,,10999
@@ -9519,9 +9519,9 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 8241,鮰,huí,a small sturgeon found in the Yangzi; catfish,魚,195.6,17,,11412
 8242,鳾,shī,general term for a group of small birds,鳥,196.4,15,,11413
 8243,虰,dīng,see 虰蛵[ding1 xing2],虫,142.2,8,,11414
-8244,驎,lín,,馬,187.12,22,,11415
+8244,驎,lín,(literary) horse with a dappled coat,馬,187.12,22,,11415
 8246,鑛,kuàng,"mine; mineral, ore",金,167.15,22,,11416
-8249,鮋,yóu,,魚,195.5,16,,11417
+8249,鮋,yóu,scorpionfish,魚,195.5,16,,11417
 8250,鰷,tiáo,minnow,魚,195.11,21,,11418
 8251,鶲,wēng,flycatcher,鳥,196.10,21,,11419
 8252,盕,fàn,,皿,108.6,11,,11420
@@ -9550,7 +9550,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 8275,跘,pán,,足,157.5,12,,11443
 8276,鞦,qiū,leather stap; swing,革,177.9,18,,11444
 8277,驄,cōng,horse with a bluish white color,馬,187.11,21,,11445
-8278,鷭,fán,,鳥,196.12,23,,11446
+8278,鷭,fán,water-hen; gallinula,鳥,196.12,23,,11446
 8281,矄,xūn,,目,109.14,19,,11447
 8282,魖,xū,used in 黑魖魖[hei1 xu1 xu1],鬼,194.12,20,,11448
 8283,鴐,gē,,鳥,196.5,16,,11449
@@ -9568,7 +9568,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 8298,軉,yù,,身,158.20,27,,11461
 8299,軛,è,"yoke, collar; to restrain",車,159.4,11,,11462
 8302,擗,pǐ,to beat the breast,手,64.13,16,,11463
-8304,鋻,jiàn,,金,167.8,16,,11464
+8304,鋻,jiàn,variant of 鉴[jian4],金,167.8,16,,11464
 8307,飆,biāo,"whirlwind, stormy gale",風,182.12,21,,11465
 8308,饏,dàn,,食,184.12,20,,11466
 8310,髼,péng,unkempt hair,髟,190.7,17,,11467
@@ -9946,7 +9946,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 8734,鰫,yóng,bighead carp,魚,195.10,21,,11839
 8735,鱗,lín,fish scales,魚,195.12,23,,11840
 8738,鴻,hóng,species of wild swan; vast,鳥,196.6,17,,11841
-8739,鶆,lái,,鳥,196.8,19,,11842
+8739,鶆,lái,used in 𱉵𬸩[lai2 ao3],鳥,196.8,19,,11842
 8740,鶊,gēng,oriole,鳥,196.8,19,,11843
 8741,鷳,xián,"the silver pheasant, Lophura nycthemera",鳥,196.12,23,,11844
 8742,鷿,pì,a kind of bird resembling the duck; much smaller,鳥,196.13,24,,11845
@@ -10024,7 +10024,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 8828,鯵,shēn,,魚,195.8,19,,11917
 8829,鰧,téng,loach,魚,195.10,21,,11918
 8830,鱂,jiāng,name of fish,魚,195.11,22,,11919
-8832,鵟,kuáng,,鳥,196.7,18,,11920
+8832,鵟,kuáng,buzzard (genus Buteo),鳥,196.7,18,,11920
 8833,盠,lí,,皿,108.9,14,,11921
 8834,盳,wàng,,目,109.3,8,,11922
 8835,盽,fēng,,目,109.4,9,,11923
@@ -10129,7 +10129,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 8940,餇,tóng,food,食,184.6,14,,12022
 8941,饐,yì,"spoiled, rotten, sour",食,184.12,20,,12023
 8943,駞,tuó,camel,馬,187.5,15,,12024
-8944,鴜,cí,,鳥,196.5,17,,12025
+8944,鴜,cí,(a kind of waterbird),鳥,196.5,17,,12025
 8945,㳠,tà,(simplified form of 澾) slippery ( as a road),水,85.6,9,,12026
 8947,睅,hàn,big-eyed,目,109.7,12,,12027
 8948,睍,xiàn,to look at fearfully; overly cautious,目,109.7,12,,12028
@@ -10198,7 +10198,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 9022,笀,máng,old variant of 芒[mang2]; arista (of grain),竹,118.3,9,,12091
 9023,籣,lán,bow case,竹,118.17,23,,12092
 9024,藑,qióng,,艸,140.14,17,,12093
-9026,鍳,jiàn,,金,167.9,17,,12094
+9026,鍳,jiàn,old variant of 鉴[jian4],金,167.9,17,,12094
 9027,鵬,péng,fabulous bird of enormous size,鳥,196.8,19,,12095
 9029,穯,se,old variant of 穑[se4],禾,115.15,20,,12096
 9030,茿,zhú,,艸,140.6,9,,12097
@@ -10289,7 +10289,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 9124,藺,lìn,rush used in making mats; surname,艸,140.16,19,,12182
 9125,蘓,sū,"thyme; revive, resurrect; soviet",艸,140.16,19,,12183
 9126,蘪,méi,,艸,140.17,20,,12184
-9127,虵,shé,,虫,142.3,9,,12185
+9127,虵,shé,variant of 蛇[she2],虫,142.3,9,,12185
 9128,蚾,pí,,虫,142.5,11,,12186
 9129,蛖,máng,,虫,142.6,13,,12187
 9130,蛜,yī,woodlouse,虫,142.6,12,,12188
@@ -10299,7 +10299,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 9134,蟜,jiǎo,insect,虫,142.12,18,,12192
 9135,蠏,xiè,"crab, brachyura",虫,142.13,19,,12193
 9136,衕,tòng,"alley, lane",行,144.6,12,,12194
-9137,衘,xián,,行,144.6,13,,12195
+9137,衘,xián,variant of 衔[xian2],行,144.6,13,,12195
 9138,袟,zhì,book cover; satchel or bag,衣,145.5,10,,12196
 9139,袬,gǔn,,衣,145.5,11,,12197
 9140,誾,yín,speak gently; respectful,言,149.8,15,,12198
@@ -10391,7 +10391,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 9231,紂,zhòu,name of an emperor; saddle part,糸,120.3,9,,12284
 9232,紻,yǎng,,糸,120.5,11,,12285
 9233,綹,liǔ,"skein; tuft, lock; wrinkle",糸,120.8,14,,12286
-9234,緐,fán,,糸,120.8,14,,12287
+9234,緐,fán,old variant of 繁[fan2],糸,120.8,14,,12287
 9235,縈,yíng,"entangle, entwine, coil",糸,120.10,16,,12288
 9236,繖,sǎn,"umbrella, parasol, parachute",糸,120.12,18,,12289
 9237,繯,huán,"noose; hang death; tie, bind",糸,120.13,19,,12290
@@ -10450,7 +10450,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 9292,郟,jiá,county in Henan province; surname,邑,163.7,9,,12343
 9294,酼,hǎi,,酉,164.7,14,,12344
 9295,醁,lù,a kind of green-colored wine,酉,164.8,15,,12345
-9296,醕,chún,,酉,164.9,16,,12346
+9296,醕,chún,old variant of 醇[chun2],酉,164.9,16,,12346
 9297,醥,piǎo,,酉,164.11,18,,12347
 9298,釪,huá,an alms bowl; a small bell,金,167.3,11,,12348
 9299,鈵,bǐng,,金,167.5,13,,12349
@@ -10477,7 +10477,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 9321,靱,rèn,"strong and pliable, resilient",革,177.3,12,,12370
 9322,鞪,mù,,革,177.9,18,,12371
 9323,鞺,tāng,the sound of drums,革,177.11,20,,12372
-9324,鞿,jī,,革,177.12,21,,12373
+9324,鞿,jī,(literary) bit (of a horse's bridle),革,177.12,21,,12373
 9325,韟,gāo,,韋,178.10,19,,12374
 9326,顀,chuí,,頁,181.8,17,,12375
 9327,飀,liú,soughing of wind; noise,風,182.10,19,,12376
@@ -10488,12 +10488,12 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 9332,馿,lǘ,an ass; a donkey,馬,187.4,14,,12381
 9334,驦,shuāng,horse,馬,187.17,27,,12382
 9335,髉,bó,,骨,188.10,19,,12383
-9336,鬉,zōng,,髟,190.9,19,,12384
+9336,鬉,zōng,disheveled hair; horse's mane,髟,190.9,19,,12384
 9337,鬸,liù,,鬲,193.10,20,,12385
 9338,魛,dāo,the mullet,魚,195.2,13,,12386
 9339,鳷,zhī,jay (Garrulus lidthi),鳥,196.4,15,,12387
 9340,鵋,jì,,鳥,196.7,18,,12388
-9341,鵏,bǔ,,鳥,196.7,18,,12389
+9341,鵏,bǔ,used in 地𬷕[di4 bu3],鳥,196.7,18,,12389
 9342,鵨,shū,,鳥,196.8,19,,12390
 9343,鵼,kōng,"a fabulous night-bird, grotesque monster",鳥,196.8,19,,12391
 9344,鷵,tú,,鳥,196.12,22,,12392
@@ -10668,12 +10668,12 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 9519,蝸,wō,"a snail, Eulota callizoma",虫,142.9,14,,12561
 9520,螐,wū,,虫,142.10,16,,12562
 9521,螖,huá,,虫,142.10,15,,12563
-9522,螡,wén,,虫,142.10,16,,12564
+9522,螡,wén,old variant of 蚊[wen2],虫,142.10,16,,12564
 9523,螢,yíng,"glow-worm, luminous insect",虫,142.10,16,,12565
 9524,蟳,xún,a kind of crab,虫,142.12,18,,12566
 9525,蠌,zé,,虫,142.13,19,,12567
 9526,蠍,xiē,scorpion,虫,142.13,19,,12568
-9527,蠒,jiǎn,,虫,142.14,20,,12569
+9527,蠒,jiǎn,variant of 茧[jian3],虫,142.14,20,,12569
 9528,蠗,zhuó,(ape); (shell),虫,142.14,20,,12570
 9529,蠝,léi,,虫,142.15,21,,12571
 9530,蠟,là,"wax; candle; waxy, glazed",虫,142.15,21,,12572
@@ -10700,7 +10700,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 9551,諺,yàn,"proverb, maxim",言,149.9,16,,12593
 9552,謀,móu,"plan, scheme; strategem",言,149.9,16,,12594
 9553,謠,yáo,"sing; folksong, ballad; rumor",言,149.10,17,,12595
-9554,謩,mò,,言,149.11,17,,12596
+9554,謩,mò,old variant of 谟[mo2],言,149.11,17,,12596
 9555,謸,áo,,言,149.11,17,,12597
 9556,謽,jiàng,,言,149.11,19,,12598
 9557,讍,è,honest speech,言,149.16,23,,12599
@@ -10815,7 +10815,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 9668,魰,wén,the flying-fish,魚,195.4,15,,12708
 9669,魵,fén,shrimp,魚,195.4,15,,12709
 9670,魸,pian,catfish,魚,195.4,15,,12710
-9671,魺,hé,,魚,195.5,16,,12711
+9671,魺,hé,(archaic) blowfish,魚,195.5,16,,12711
 9672,鯊,shā,shark,魚,195.7,18,,12712
 9673,鯐,zou,,魚,195.7,18,,12713
 9674,鯓,ní,,魚,195.7,18,,12714
@@ -10964,7 +10964,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 9826,隲,é,stallion; promote,阜,170.14,16,,12857
 9827,霝,líng,drops of rain; to fall in drops,雨,173.9,17,,12858
 9828,鞟,kuò,skin; leather,革,177.8,17,,12859
-9829,礐,què,,石,112.13,18,,12860
+9829,礐,què,(arch.) precious stone; (arch.) large stone; boulder; hard,石,112.13,18,,12860
 9830,禗,sī,,示,113.9,13,,12861
 9831,稡,zuì,,禾,115.8,13,,12862
 9832,穽,jǐng,"hole; pitfall, trap",穴,116.4,9,,12863
@@ -11046,7 +11046,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 9915,鑪,lú,"fireplace, stove, oven, furnace",金,167.16,24,,12939
 9916,靷,yǐn,the leather belt that connects a horse with a cart,革,177.4,13,,12940
 9917,頦,hái,chin,頁,181.6,15,,12941
-9918,騊,táo,,馬,187.8,18,,12942
+9918,騊,táo,used in 𫘦𬳿[tao2 tu2],馬,187.8,18,,12942
 9919,骔,zōng,a horse's mane; bristles,馬,187.8,11,,12943
 9920,魽,hán,,魚,195.5,16,,12944
 9921,魿,líng,,魚,195.5,16,,12945
@@ -11057,7 +11057,7 @@ frequency_rank,character,pinyin,definition,radical,radical_code,stroke_count,hsk
 9926,鮪,wěi,"kind of sturgeon, tuna",魚,195.6,17,,12950
 9927,鯨,jīng,whale,魚,195.8,19,,12951
 9928,鰿,jì,,魚,195.11,22,,12952
-9929,鱀,jì,,魚,195.11,20,,12953
+9929,鱀,jì,see 白𬶨豚[bai2 ji4 tun2],魚,195.11,20,,12953
 9930,鱄,zhuān,anchovy,魚,195.11,22,,12954
 9931,鱓,shàn,eel,魚,195.12,23,,12955
 9933,鴒,líng,species of lark; wagtail; Motacilla species (various),鳥,196.5,16,,12956

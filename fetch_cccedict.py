@@ -5,7 +5,7 @@ build.py 用它给成品里仍然空着的 definition 补值。
 
 - 来源：https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.txt.gz。官方只提供最新一版，
   文件名用发布包头部声明的日期（#! date=…），下载时的 SHA-256 记在同目录的 README 里。
-- 只收单字条目（繁体、简体都是一个字），按简体字归并；一个字的多个词条按文件顺序合并。
+- 只收单字条目（繁体、简体都是一个字）。一个字的释义来自以它为繁体或简体的全部单字词条，按文件顺序合并；所以繁体字也能从「繁 簡」形式的词条里得到释义。
 - 每个字的释义是它全部词条的全部释义，用「; 」连接，只做两处处理：去掉量词信息（CL:…）；
   把「繁|简[拼音]」写成「简[拼音]」。
 - 输出两列：character、definition。原始抓取里没有的字不输出。
@@ -78,12 +78,15 @@ def extract(text, characters):
     if not found:
       raise FetchError(f'有一行无法解析：{line[:80]!r}')
     trad, simp = found.group(1), found.group(2)
-    if len(trad) != 1 or len(simp) != 1 or simp not in wanted:
+    if len(trad) != 1 or len(simp) != 1:
       continue
     for gloss in found.group(4).strip('/').split('/'):
       gloss = clean_gloss(gloss.strip())
-      if gloss and gloss not in glosses[simp]:
-        glosses[simp].append(gloss)
+      if not gloss:
+        continue
+      for char in {trad, simp} & wanted:
+        if gloss not in glosses[char]:
+          glosses[char].append(gloss)
   return {char: '; '.join(parts) for char, parts in glosses.items()}
 
 

@@ -8,8 +8,8 @@ Except for the parts listed below, everything in this repository is licensed CC 
 This dataset incorporates material derived from CC-CEDICT (https://cc-cedict.org),
 licensed CC BY-SA 4.0. The following are CC-CEDICT derivatives:
 
-- `data/cedict/cedict-2026-12-09.tsv`, an extract of CC-CEDICT
-- 291 `definition` values in `gsc_db.csv` and `gsc_db.json`: the characters whose
+- `data/cedict/cedict-2026-12-11.tsv`, an extract of CC-CEDICT
+- 321 `definition` values in `gsc_db.csv` and `gsc_db.json`: the characters whose
   definition is empty in both hanziDB.org scrapes (`data/hanzidb_general_standard.csv`,
   `data/hanzidb_by_frequency.csv`) and in Unihan 18.0.0 (`data/unihan/unihan-18.0.0.tsv`)
   and was filled from the extract above
@@ -24,8 +24,10 @@ license terms for the derived content: https://creativecommons.org/licenses/by-s
 ## hanziDB.csv
 
 Derived from ruddfawcett/hanziDB.csv (https://github.com/ruddfawcett/hanziDB.csv),
-Copyright (c) 2017 Rudd Fawcett, MIT License. The column layout and `.gitignore`
-come from it. Its MIT notice is retained in `licenses/hanziDB-MIT.txt`.
+Copyright (c) 2017 Rudd Fawcett, MIT License. `data/hanziDB.csv` and `data/hanziDB.json`
+are that repository's original data files, copied verbatim; they supply the rows of the
+characters outside the character table. The column layout and `.gitignore` come from it.
+Its MIT notice is retained in `licenses/hanziDB-MIT.txt`.
 
 ## Unihan
 

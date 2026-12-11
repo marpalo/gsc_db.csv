@@ -2,10 +2,12 @@
 """由原始抓取生成 gsc_db.csv 与 gsc_db.json：校验，用 Unihan 18.0.0 和 CC-CEDICT 补齐空字段，HSK 级别换成 3.0 版。
 
 输入
+- data/hanziDB.csv、data/hanziDB.json：上游仓库 ruddfawcett/hanziDB.csv 的原始数据，9,900 字，按字频名次排列。
+  第 1 页被抓了两次（前 100 行各重复一次），列名有笔误；两个文件的值逐行一致。
 - data/hanzidb_general_standard.csv：fetch_general_standard.py 抓取的 hanziDB.org《通用规范汉字表》列表，
   8,105 行，按 GSC 序号排列，列与上游仓库的 hanzi_db 相同（见 FIELDS）。
 - data/hanzidb_by_frequency.csv：fetch_by_frequency.py 抓取的 hanziDB.org 按字频列表，9,933 行。
-- data/unihan/unihan-18.0.0.tsv：fetch_unihan.py 从 Unihan 18.0.0 抽出的 4 个字段。
+- data/unihan/unihan-18.0.0.tsv：fetch_unihan.py 从 Unihan 18.0.0 抽出的 7 个字段。
 - data/cedict/cedict-<日期>.tsv：fetch_cccedict.py 从 CC-CEDICT 抽出的单字释义。
 - data/hsk30/hsk30-chars.json：HSK 3.0 认读字表，每个字所在的级别。
 - data/stroke-order/汉字笔顺表_通用规范汉字8105.tsv：《通用规范汉字笔顺规范》（GF 0023-2020）的笔顺表。
@@ -13,10 +15,13 @@
 
 处理
 - 成品的行分两段。前一段是 GSC 内的 8,105 字，来自 GSC 列表，按 GSC 序号 0001–8105 排列，每个序号上的字与官方字表一致。
-  后一段是 hanziDB.org 按字频列表里不在 GSC 内的字（繁体字、异体字等），按字频名次排列，序号从 10000 起连续递增。
-- 两段的空单元格都补值，原始抓取里已有的值一律不动：
+  后一段是不在 GSC 内的 2,957 字，来自上游原始数据，按字频名次排列，序号从 10000 起连续递增。
+- 上游原始数据与 hanziDB.org 现在的抓取应是同一张表：共有的字，除释义外的 7 列必须相同，否则报错。
+  上游爬虫截断过的释义，和它漏抓的按字频列表第 100 页，用现在的抓取补齐。
+- 两段的空单元格都补值，原始数据里已有的值一律不动：
     pinyin        ← kMandarin 的第一个读音
-    definition    ← kDefinition；还空着的用 CC-CEDICT 的单字释义（合并规则见 fetch_cccedict.py）
+    definition    ← kDefinition；还空着的用 CC-CEDICT 的单字释义（合并规则见 fetch_cccedict.py）；还空着的按
+                    Unihan 的异体关系记「variant of X」或「traditional form of X」，X 必须已有释义
     radical_code  ← kRSUnicode 的主值：去掉表示简化字形的撇号，剩余笔画数为负时记 0
     radical       ← 部首号对应的部首字，沿用原始数据里「部首号 → 部首字」的对应关系
 - stroke_count：GSC 内的字整列改用《通用规范汉字笔顺规范》笔顺表的笔画数，笔顺表的总表序号就是 GSC 序号，
@@ -42,6 +47,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 RAW_CSV = ROOT / 'data' / 'hanzidb_general_standard.csv'
+UPSTREAM_CSV = ROOT / 'data' / 'hanziDB.csv'
+UPSTREAM_JSON = ROOT / 'data' / 'hanziDB.json'
 BY_FREQUENCY_CSV = ROOT / 'data' / 'hanzidb_by_frequency.csv'
 UNIHAN_TSV = ROOT / 'data' / 'unihan' / 'unihan-18.0.0.tsv'
 CEDICT_DIR = ROOT / 'data' / 'cedict'
@@ -63,7 +70,17 @@ FIELDS = [
   'hsk_level',
   'general_standard_num',
 ]
-UNIHAN_FIELDS = ('kMandarin', 'kDefinition', 'kTotalStrokes', 'kRSUnicode')
+UNIHAN_FIELDS = (
+  'kMandarin',
+  'kDefinition',
+  'kTotalStrokes',
+  'kRSUnicode',
+  'kSemanticVariant',
+  'kZVariant',
+  'kSimplifiedVariant',
+)
+LINEAGE_FIELDS = ('frequency_rank', 'pinyin', 'radical', 'radical_code', 'stroke_count', 'hsk_level', 'general_standard_num')
+UPSTREAM_KEYS = {'charcter': 'character', 'hsk_levl': 'hsk_level'}
 RANK_FIELD = 'frequency_rank'
 CHAR_FIELD = 'character'
 GSC_FIELD = 'general_standard_num'
@@ -133,19 +150,108 @@ def read_by_frequency():
 
 
 def raw_characters():
-  """两份原始抓取里的全部字：先是 GSC 列表的字，再是按字频列表里其余的字。供抓取脚本确定抽取范围。"""
-  gsc = set(row[CHAR_FIELD] for row in read_raw())
-  return [row[CHAR_FIELD] for row in read_raw()] + [row[CHAR_FIELD] for row in read_by_frequency() if row[CHAR_FIELD] not in gsc]
+  """成品里的全部字：先是 GSC 列表的字，再是上游原始数据与按字频列表里其余的字。供抓取脚本确定抽取范围。"""
+  gsc_rows = read_raw()
+  seen = {row[CHAR_FIELD] for row in gsc_rows}
+  rest = []
+  for source in (read_upstream(), read_by_frequency()):
+    for row in source:
+      if row[CHAR_FIELD] not in seen:
+        seen.add(row[CHAR_FIELD])
+        rest.append(row[CHAR_FIELD])
+  return [row[CHAR_FIELD] for row in gsc_rows] + rest
 
 
-def outside_table(by_frequency, gsc):
-  """按字频列表里不在 GSC 内的字，按字频名次排列，序号从 SYNTHETIC_NUMBER_BASE 起连续递增。"""
-  outside = [row for row in by_frequency if row[CHAR_FIELD] not in gsc]
+def normalize_upstream(row):
+  """上游原始数据的一行：改掉列名笔误，JSON 的 null 与 CSV 的空串统一成空串。"""
+  return {UPSTREAM_KEYS.get(key, key): ('' if value is None else value) for key, value in row.items()}
+
+
+def read_upstream():
+  """读上游原始数据 hanziDB.csv 与 hanziDB.json，返回去重后的 9,900 行，按字频名次排列。
+
+  第 1 页被抓了两次，重复的行必须与首次出现的完全相同。两个文件的值必须逐行一致。
+  """
+  for path in (UPSTREAM_CSV, UPSTREAM_JSON):
+    if not path.is_file():
+      raise BuildError(f'缺少 {path.relative_to(ROOT)}')
+  with UPSTREAM_CSV.open(encoding='utf-8', newline='') as handle:
+    csv_rows = [normalize_upstream(row) for row in csv.DictReader(handle)]
+  lines = [line for line in UPSTREAM_JSON.read_text(encoding='utf-8').splitlines() if line.strip()]
+  json_rows = []
+  for lineno, line in enumerate(lines, 1):
+    try:
+      json_rows.append(normalize_upstream(json.loads(line)))
+    except ValueError as error:
+      raise BuildError(f'{UPSTREAM_JSON.name} 第 {lineno} 行不是合法的 JSON：{error}') from error
+  if len(csv_rows) != len(json_rows):
+    raise BuildError(f'hanziDB.csv 有 {len(csv_rows)} 行，hanziDB.json 有 {len(json_rows)} 行')
+
+  rows = {}
+  for csv_row, json_row in zip(csv_rows, json_rows):
+    if sorted(csv_row) != sorted(FIELDS) or sorted(json_row) != sorted(FIELDS):
+      raise BuildError('hanziDB.csv 或 hanziDB.json 的列名与预期不同')
+    csv_row = {field: csv_row[field] for field in FIELDS}
+    if csv_row != {field: json_row[field] for field in FIELDS}:
+      raise BuildError(f'hanziDB.csv 与 hanziDB.json 不一致：{csv_row[CHAR_FIELD]!r}')
+    char = csv_row[CHAR_FIELD]
+    if char in rows:
+      if rows[char] != csv_row:
+        raise BuildError(f'hanziDB.csv 里 {char} 出现了多次，内容不同')
+      continue
+    rows[char] = csv_row
+  return list(rows.values())
+
+
+def check_lineage(upstream, by_frequency):
+  """上游原始数据与 hanziDB.org 现在的抓取应是同一张表：共有的字，除释义外的 7 列必须相同。
+
+  返回 (两边都有的字数, 释义不同的处数)。释义不同不算错误：站点后来改过释义是正常的。
+  """
+  scraped = {row[CHAR_FIELD]: row for row in by_frequency}
+  missing = [row[CHAR_FIELD] for row in upstream if row[CHAR_FIELD] not in scraped]
+  if missing:
+    raise BuildError(f'hanziDB.org 的按字频列表里找不到上游原始数据有的字：{"".join(missing[:20])}')
+  shared = changed = 0
+  for row in upstream:
+    now = scraped[row[CHAR_FIELD]]
+    shared += 1
+    for field in LINEAGE_FIELDS:
+      if row[field] != now[field]:
+        raise BuildError(
+          f'{row[CHAR_FIELD]} 的 {field}：上游原始数据是 {row[field]!r}，hanziDB.org 现在是 {now[field]!r}'
+        )
+    before, after = row['definition'], now['definition']
+    if before != after and not (before.startswith(after) or after.startswith(before)):
+      changed += 1
+  return shared, changed
+
+
+def outside_table(upstream, by_frequency, gsc):
+  """不在 GSC 内的字：来自上游原始数据，按字频名次排列，序号从 SYNTHETIC_NUMBER_BASE 起连续递增。
+
+  上游爬虫截断过释义，也漏抓了按字频列表的第 100 页：释义用现在的抓取补全，缺的字也从那里补。
+  返回 (行, 释义被补全的处数)。
+  """
+  scraped = {row[CHAR_FIELD]: row for row in by_frequency}
+  outside = []
+  completed = 0
+  for row in upstream:
+    char = row[CHAR_FIELD]
+    if char in gsc:
+      continue
+    now = scraped[char]
+    if now['definition'].startswith(row['definition']) and now['definition'] != row['definition']:
+      row = {**row, 'definition': now['definition']}
+      completed += 1
+    outside.append(row)
+  have = {row[CHAR_FIELD] for row in outside}
+  outside += [row for row in by_frequency if row[CHAR_FIELD] not in gsc and row[CHAR_FIELD] not in have]
   unranked = [row[CHAR_FIELD] for row in outside if not row[RANK_FIELD].isdigit()]
   if unranked:
-    raise BuildError(f'按字频列表里这些字没有名次，无法排序：{"".join(unranked[:20])}')
+    raise BuildError(f'这些不在 GSC 内的字没有名次，无法排序：{"".join(unranked[:20])}')
   outside.sort(key=lambda row: int(row[RANK_FIELD]))
-  return [{**row, GSC_FIELD: str(SYNTHETIC_NUMBER_BASE + offset)} for offset, row in enumerate(outside)]
+  return [{**row, GSC_FIELD: str(SYNTHETIC_NUMBER_BASE + offset)} for offset, row in enumerate(outside)], completed
 
 
 def validate(rows, gsc):
@@ -323,6 +429,39 @@ def fill_cedict(rows, definitions):
   return filled, derived
 
 
+def variant_definitions(rows, unihan):
+  """给 definition 还空着的字按 Unihan 的异体关系补一条，返回 (新的行, 补了的字数)。传入的行不改。
+
+  语义异体记「variant of X」，被简化字记「traditional form of X」。只在 X 已有释义时才补。
+  """
+  defined = {row[CHAR_FIELD] for row in rows if row['definition']}
+
+  def targets(char, field):
+    found = []
+    for point in unihan.get(char, {}).get(field, '').split():
+      hexadecimal = point.split('<')[0][2:]
+      if point.startswith('U+') and re.fullmatch(r'[0-9A-F]+', hexadecimal):
+        found.append(chr(int(hexadecimal, 16)))
+    return found
+
+  relations = (
+    ('variant of', ('kSemanticVariant', 'kZVariant')),
+    ('traditional form of', ('kSimplifiedVariant',)),
+  )
+  filled = [dict(row) for row in rows]
+  count = 0
+  for row in filled:
+    if row['definition']:
+      continue
+    for label, fields in relations:
+      known = list(dict.fromkeys(target for field in fields for target in targets(row[CHAR_FIELD], field) if target in defined))
+      if known:
+        row['definition'] = f'{label} {", ".join(known)}'
+        count += 1
+        break
+  return filled, count
+
+
 def read_stroke_table():
   """读《通用规范汉字笔顺规范》笔顺表，返回 字 → (笔画数, 总表序号)。"""
   if not STROKE_TSV.is_file():
@@ -433,8 +572,8 @@ def tier_of(number):
   raise BuildError(f'序号 {number} 超出 {TOTAL}')
 
 
-def print_summary(raw, rows, definition_fills):
-  """调用前行必须已通过 validate。raw 是与 rows 对应的原始抓取行（含表外的字）。"""
+def print_summary(raw, rows, definition_fills, notes):
+  """调用前行必须已通过 validate。raw 是与 rows 对应的原始数据行（含 GSC 外的字）。notes 是额外打印的说明行。"""
   table_rows = [row for row in rows if in_table(row)]
   outside = [row for row in rows if not in_table(row)]
   print(f"{'GSC 内':<6}{'字数':>10}{'Jun Da 名次':>15}{'合成名次':>11}")
@@ -471,6 +610,8 @@ def print_summary(raw, rows, definition_fills):
     'stroke_count：GSC 内取自《通用规范汉字笔顺规范》笔顺表；与原始抓取不同的 '
     f'{sum(1 for before, after in zip(raw, rows) if before["stroke_count"] != after["stroke_count"]):,} 处'
   )
+  for note in notes:
+    print(note)
 
 
 def main():
@@ -496,10 +637,16 @@ def main():
     return 1
 
   try:
-    raw = raw + outside_table(read_by_frequency(), gsc)
-    after_unihan = fill_unihan(raw, read_unihan())
+    upstream = read_upstream()
+    by_frequency = read_by_frequency()
+    shared, changed = check_lineage(upstream, by_frequency)
+    outside, completed = outside_table(upstream, by_frequency, gsc)
+    raw = raw + outside
+    unihan = read_unihan()
+    after_unihan = fill_unihan(raw, unihan)
     after_cedict, derived = fill_cedict(after_unihan, read_cedict())
-    after_strokes = apply_stroke_counts(apply_hsk30(after_cedict, read_hsk30()), read_stroke_table())
+    after_variants, variant_count = variant_definitions(after_cedict, unihan)
+    after_strokes = apply_stroke_counts(apply_hsk30(after_variants, read_hsk30()), read_stroke_table())
     rows = rank_unranked(after_strokes)
     errors = validate(rows, gsc)
     if errors:
@@ -512,7 +659,14 @@ def main():
     sum(1 for before, after in zip(raw, after_unihan) if not before['definition'] and after['definition']),
     sum(1 for before, after in zip(after_unihan, after_cedict) if not before['definition'] and after['definition']),
   )
-  print_summary(raw, rows, definition_fills)
+  notes = [
+    f'上游原始数据 hanziDB.csv / hanziDB.json：{len(upstream):,} 字，与 hanziDB.org 现在的抓取共有 {shared:,} 字，'
+    f'除释义外 7 列一致，释义不同的 {changed:,} 处',
+    f'GSC 外的行里，上游被截断的释义已用现在的抓取补全 {completed:,} 处',
+    f'按 Unihan 异体关系补的释义：{variant_count:,} 个',
+    f'GSC 外的字里有 HSK 3.0 级别的：{sum(1 for row in rows if not in_table(row) and row["hsk_level"]):,} 个',
+  ]
+  print_summary(raw, rows, definition_fills, notes)
   if args.check:
     stale = [path for path, text in products(rows, derived) if not path.is_file() or path.read_bytes() != text.encode('utf-8')]
     print('产物与输入一致' if not stale else '与输入不一致、需要重新运行 python3 build.py 的文件：' + '、'.join(path.name for path in stale))

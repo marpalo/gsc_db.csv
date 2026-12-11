@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""下载 Unihan 18.0.0，为两份原始抓取（GSC 列表与按字频列表）里的全部字抽出 4 个字段，写入 data/unihan/unihan-18.0.0.tsv。
+"""下载 Unihan 18.0.0，为成品里的全部字（上游原始数据与两份 hanziDB.org 抓取）抽出 7 个字段，写入 data/unihan/unihan-18.0.0.tsv。
 
 build.py 用这份抽取结果给成品的空字段补值。只保留用得到的字和字段，仓库里不存完整的 Unihan。
 
 - 来源固定为 18.0.0：https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip，下载后核对 SHA-256。
 - 字段位置以压缩包内各文件为准，不写死：
   kMandarin（普通话读音，多个读音按常用度用空格分隔）、kDefinition（英文释义）、
-  kTotalStrokes（笔画数）、kRSUnicode（部首号.剩余笔画数）。
-- 两份原始抓取里的每个字占一行，没有的字段留空。
+  kTotalStrokes（笔画数）、kRSUnicode（部首号.剩余笔画数），
+  以及三个异体关系字段，用来给没有释义的字标注它是什么字的异体或繁体字形：
+  kSemanticVariant、kZVariant（语义异体）、kSimplifiedVariant（对应的简化字）。异体关系字段的值是空格分隔的 U+XXXX，可能带 <…> 注记。
+- 成品里的每个字占一行，没有的字段留空。
 - 许可：Unicode License V3，全文见同目录的 LICENSE。
 
 用法：python3 fetch_unihan.py
@@ -30,7 +32,15 @@ OUT_TSV = OUT_DIR / 'unihan-18.0.0.tsv'
 UNIHAN_VERSION = '18.0.0'
 UNIHAN_URL = f'https://www.unicode.org/Public/{UNIHAN_VERSION}/ucd/Unihan.zip'
 UNIHAN_SHA256 = '4c93ea9c1f636451729a840978f1667a53886af37ba854fdcce109721c63d43e'
-FIELDS = ('kMandarin', 'kDefinition', 'kTotalStrokes', 'kRSUnicode')
+FIELDS = (
+  'kMandarin',
+  'kDefinition',
+  'kTotalStrokes',
+  'kRSUnicode',
+  'kSemanticVariant',
+  'kZVariant',
+  'kSimplifiedVariant',
+)
 USER_AGENT = 'gsc_db.csv fetch_unihan.py (https://github.com/marpalo/gsc_db.csv)'
 
 

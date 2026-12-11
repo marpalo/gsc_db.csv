@@ -8,7 +8,7 @@ The Table of General Standard Chinese Characters (8,105 characters) as a CSV / J
 
 《通用规范汉字表》（GSC，国务院 2013 年发布，共 8,105 字）的汉字字表，列结构与上游仓库的 `hanzi_db` 相同，并保留了 hanziDB.org 字频表里不属于 GSC 的字。本仓库 fork 自 [ruddfawcett/hanziDB.csv](https://github.com/ruddfawcett/hanziDB.csv)。
 
-数据来自五处：hanziDB.org 的[《通用规范汉字表》列表](http://hanzidb.org/character-list/general-standard)和[按字频列表](http://hanzidb.org/character-list/by-frequency)（原始抓取），用来补齐空字段的 Unihan 18.0.0 和 CC-CEDICT，给 `hsk_level` 赋值的 HSK 3.0 认读字表，以及 GSC 内笔画数的来源——《通用规范汉字笔顺规范》笔顺表。
+数据来自六处：上游仓库的原始数据 `hanziDB.csv` / `hanziDB.json`，hanziDB.org 的[《通用规范汉字表》列表](http://hanzidb.org/character-list/general-standard)和[按字频列表](http://hanzidb.org/character-list/by-frequency)（原始抓取），用来补齐空字段的 Unihan 18.0.0 和 CC-CEDICT，给 `hsk_level` 赋值的 HSK 3.0 认读字表，以及 GSC 内笔画数的来源——《通用规范汉字笔顺规范》笔顺表。
 
 ## 署名（Attribution）
 
@@ -19,7 +19,7 @@ Data: chinese-typing-practice.com/data/
 License: CC BY 4.0
 ```
 
-署名请链接到 <https://chinese-typing-practice.com/data/>。例外见 [NOTICE.md](NOTICE.md)：`definition` 列里有 291 个值派生自 CC-CEDICT，这部分按 CC BY-SA 4.0 提供。
+署名请链接到 <https://chinese-typing-practice.com/data/>。例外见 [NOTICE.md](NOTICE.md)：`definition` 列里有 321 个值派生自 CC-CEDICT，这部分按 CC BY-SA 4.0 提供。
 
 ## 文件
 
@@ -27,15 +27,16 @@ License: CC BY 4.0
 
 | 文件 | 行数 | 说明 |
 |---|---|---|
-| `gsc_db.csv` / `gsc_db.json` | 11,062 | **成品**。先是 GSC 内的 8,105 字，按序号 0001–8105 排列；其后是 GSC 外的 2,957 字，按字频名次排列。由下面七项生成 |
+| `gsc_db.csv` / `gsc_db.json` | 11,062 | **成品**。先是 GSC 内的 8,105 字，按序号 0001–8105 排列；其后是 GSC 外的 2,957 字，按字频名次排列。由下面八项生成 |
+| `data/hanziDB.csv` / `data/hanziDB.json` | 9,900 | 上游仓库 ruddfawcett/hanziDB.csv 的原始数据，原样保留，是 GSC 外各字的来源；第 1 页重复抓了一次，列名有笔误 |
 | `data/hanzidb_general_standard.csv` | 8,105 | 原始抓取：hanziDB.org 的 GSC 列表，由 `fetch_general_standard.py` 抓取（2026-12-11） |
 | `data/hanzidb_by_frequency.csv` | 9,933 | 原始抓取：hanziDB.org 的按字频列表，即 Jun Da 字频表的全量，由 `fetch_by_frequency.py` 抓取（2026-12-11） |
-| `data/unihan/unihan-18.0.0.tsv` | 11,062 | Unihan 18.0.0 的抽取：每个字的读音、释义、笔画数、部首号，由 `fetch_unihan.py` 生成；见 [data/unihan/README.md](data/unihan/README.md) |
-| `data/cedict/cedict-2026-12-09.tsv` | 8,447 | CC-CEDICT 的抽取：每个字的英文释义，由 `fetch_cccedict.py` 生成；见 [data/cedict/README.md](data/cedict/README.md) |
+| `data/unihan/unihan-18.0.0.tsv` | 11,062 | Unihan 18.0.0 的抽取：每个字的读音、释义、笔画数、部首号、异体关系，由 `fetch_unihan.py` 生成；见 [data/unihan/README.md](data/unihan/README.md) |
+| `data/cedict/cedict-2026-12-11.tsv` | 9,737 | CC-CEDICT 的抽取：每个字的英文释义，由 `fetch_cccedict.py` 生成；见 [data/cedict/README.md](data/cedict/README.md) |
 | `data/hsk30/hsk30-chars.json` | 3,088 | HSK 3.0 认读字表：每个字所在的级别；见 [data/hsk30/README.md](data/hsk30/README.md) |
 | `data/stroke-order/汉字笔顺表_通用规范汉字8105.tsv` | 8,105 | 《通用规范汉字笔顺规范》（GF 0023-2020）的笔顺表，GSC 内笔画数的来源；见 [data/stroke-order/README.md](data/stroke-order/README.md) |
 | `data/gsc/gsc_level_{1,2,3}.txt` | 8,105 | 官方三份字表，用来逐字校验；见 [data/gsc/README.md](data/gsc/README.md) |
-| `data/cedict/cedict-derived-characters.txt` | 291 | 释义取自 CC-CEDICT 的字，由 `build.py` 生成，NOTICE.md 引用它 |
+| `data/cedict/cedict-derived-characters.txt` | 321 | 释义取自 CC-CEDICT 的字，由 `build.py` 生成，NOTICE.md 引用它 |
 | `hanzidb.py`、`fetch_*.py` | | 抓取脚本；`hanzidb.py` 是两个 hanziDB.org 抓取脚本共用的解析模块 |
 | `build.py` | | 不联网：校验原始抓取，追加 GSC 外的字，用 Unihan 和 CC-CEDICT 补空字段，把 HSK 级别换成 3.0 版，GSC 内的笔画数改用官方笔顺规范，编配合成的字频名次，写出成品 |
 | `LICENSE`、`NOTICE.md`、`licenses/` | | 许可：CC BY 4.0 全文；CC-CEDICT 派生部分的声明；上游的 MIT 声明 |
@@ -52,7 +53,7 @@ License: CC BY 4.0
 | 列 | 成品非空 | 成品为空 | 值从哪来 |
 |---|---|---|---|
 | `pinyin` | 11,060 | 2 | 原始抓取 10,910，Unihan 补 150；裏、秊 两个字两处都没有 |
-| `definition` | 10,078 | 984 | 原始抓取 9,233，Unihan 补 554，CC-CEDICT 补 291；其余三处都没有（GSC 内 180，GSC 外 804） |
+| `definition` | 10,109 | 953 | 原始数据 9,233，Unihan 补 554，CC-CEDICT 补 321，按异体关系补 1；其余各处都没有（GSC 内 180，GSC 外 773） |
 | `radical`、`radical_code` | 11,062 | 0 | 原始抓取 10,924，Unihan 补 138 |
 | `stroke_count` | 11,062 | 0 | GSC 内整列取自《通用规范汉字笔顺规范》笔顺表；GSC 外是 hanziDB.org 的原值 |
 | `hsk_level` | 3,088 | 7,974 | 整列取自 HSK 3.0 认读字表；GSC 外的字都不在字表里 |
@@ -68,7 +69,7 @@ License: CC BY 4.0
 
 ### 空字段是怎么补的
 
-`build.py` 只给空着的单元格补值，原始抓取里已有的值一律不动。下表各列与原始抓取相比多出的值都来自 Unihan 18.0.0，另有 291 个释义来自 CC-CEDICT；笔画数和字频名次不在此列，另见下文：
+`build.py` 只给空着的单元格补值，原始抓取里已有的值一律不动。下表各列与原始数据相比多出的值都来自 Unihan 18.0.0，另有 321 个释义来自 CC-CEDICT、1 个按 Unihan 的异体关系补；笔画数和字频名次不在此列，另见下文：
 
 | 列 | 取自 Unihan 18.0.0 的 | 规则 |
 |---|---|---|
@@ -77,13 +78,19 @@ License: CC BY 4.0
 | `radical_code` | `kRSUnicode` | 主值；去掉表示简化字形的撇号，剩余笔画数为负时记 0 |
 | `radical` | — | 部首号对应的部首字，沿用原始数据里「部首号 → 部首字」的对应关系，所以是部首的传统形（言、金、馬、魚…） |
 
-Unihan 18.0.0 也没有释义的，用 CC-CEDICT 的单字条目补，共 291 个（GSC 内 167，GSC 外 124）：一个字的全部词条的全部释义按顺序用「; 」连接，去掉量词信息，「繁|简[拼音]」写成「简[拼音]」，详见 [data/cedict/README.md](data/cedict/README.md)。三处都没有释义的 984 字保持为空。
+Unihan 18.0.0 也没有释义的，用 CC-CEDICT 的单字条目补，共 321 个（GSC 内 167，GSC 外 154）：一个字的释义来自以它为繁体或简体的全部单字词条，按顺序用「; 」连接，去掉量词信息，「繁|简[拼音]」写成「简[拼音]」，详见 [data/cedict/README.md](data/cedict/README.md)。再没有的，按 Unihan 的异体关系记成「variant of X」或「traditional form of X」，X 必须已有释义，这样的有 1 个。其余 953 字保持为空。
 
 ### GSC 外的字：追加在后面，序号从 10000 起
 
 hanziDB.org 的按字频列表共 9,933 字，其中 6,976 个在 GSC 内，2,957 个不在。后者主要是繁体字形（後、醫、藥、這…）、异体字和生僻字，站点的键盘、复制粘贴等功能要用到它们，所以也收进成品。它们接在 GSC 内的字后面，按字频名次排列，`general_standard_num` 从 10000 起依次递增，和官方序号（最大 8105）不会混淆。
 
-这些行的 `frequency_rank` 都是真实名次。`hsk_level` 为空，因为 HSK 3.0 认读字表的 3,088 字全部在 GSC 内。`stroke_count` 沿用 hanziDB.org 的值，因为《通用规范汉字笔顺规范》笔顺表只覆盖 GSC。其余列的补值规则与 GSC 内相同。
+这些行的原始数据是上游仓库的 `hanziDB.csv` / `hanziDB.json`（9,900 字）。上游爬虫截断过 27 处释义，上游也漏抓了按字频列表的第 100 页（33 个字，其中 29 个在 GSC 外），这两样都用 hanziDB.org 现在的抓取补齐。`build.py` 还核对过：上游原始数据与站点现在的抓取共有的 9,900 字，除释义外 7 列完全相同。
+
+这些行的 `frequency_rank` 都是真实名次。
+
+- `hsk_level` 为空：这 2,957 个字没有一个出现在 HSK 3.0 认读字表、HSK 3.0 词表或 HSK 2.0 词表里，hanziDB.org 也没给它们 HSK 2.0 级别。补 HSK 3.0 级别的规则对全表生效，只是这里没有可补的。
+- `stroke_count` 沿用 hanziDB.org 的值：《通用规范汉字笔顺规范》笔顺表只覆盖 GSC，这些字在规范里没有条目。hanziDB.org 的计数口径与规范一致——在 GSC 字上与规范 99.5% 一致；在这 2,957 字里与 Unihan 18.0.0 有分歧的 67 个字上，逐个核对都是 hanziDB.org 对、Unihan 18.0.0 多算（如 藥 18、這 10、過 11、與 13）。
+- 其余列的补值规则与 GSC 内相同。
 
 ### frequency_rank：合成名次从 10000 起
 
@@ -109,9 +116,9 @@ GSC 内的 8,105 字，`stroke_count` 整列取自《通用规范汉字笔顺规
 
 ### 与上游 `hanzi_db` 的关系
 
-上游仓库的 `hanzi_db`（本仓库已不再保留）是 hanziDB.org 按字频排列的前 9,900 字。这 9,900 字现在都在本表里：6,972 个在 GSC 段，2,928 个在表外段。按字频列表的第 100 页另有 33 个字（上游的抓取脚本漏掉了这一页），其中 4 个在 GSC 段、29 个在表外段。本表另外多出 1,133 个 hanziDB.org 没有的 GSC 字。
+上游仓库的 `hanzi_db`（9,900 字）由它的原始数据 `hanziDB.csv` / `hanziDB.json` 整理而来；原始数据原样保存在本仓库的 `data/`，是 GSC 外各字的来源。这 9,900 字现在都在本表里：6,972 个在 GSC 段，2,928 个在 GSC 外段。按字频列表的第 100 页另有 33 个字（上游的抓取脚本漏掉了这一页），其中 4 个在 GSC 段、29 个在 GSC 外段。本表另外多出 1,133 个 hanziDB.org 没有的 GSC 字。
 
-原始抓取与 `hanzi_db` 相比，字频、拼音、部首、部首号、笔画数、HSK、序号 7 列完全相同（成品的 `hsk_level` 和 GSC 内的笔画数已换，见上）；释义有 50 处不同，都是 `hanzi_db` 被上游爬虫截断（如 后 的释义停在 `(simp. for `），本表是完整句。
+上游原始数据与 hanziDB.org 现在的抓取逐格核对：字频、拼音、部首、部首号、笔画数、HSK、序号 7 列完全相同（成品的 `hsk_level` 和 GSC 内的笔画数已换，见上）；释义有 50 处不同，都是上游爬虫把释义截断了（如 后 的释义停在 `(simp. for `），本表是完整句。
 
 ## 列
 
@@ -137,18 +144,18 @@ python3 build.py                   # 校验原始抓取、追加 GSC 外的字�
 python3 build.py --check           # 不写文件，确认成品与输入一致；不一致时退出码为 1
 ```
 
-脚本都只依赖 Python 3 标准库。两个 Unihan、CC-CEDICT 的抽取范围是两份 hanziDB.org 原始抓取里的全部字，所以要先抓完这两份。
+脚本都只依赖 Python 3 标准库。Unihan、CC-CEDICT 的抽取范围是成品里的全部字（两份 hanziDB.org 原始抓取加 GSC 列表），所以要先抓完这两份。
 
 - hanziDB.org 只能走 http（https 证书不属于这个域名）。两个抓取脚本都要求序号或名次从 1 起连续，否则不写文件；写完后再按 `build.py` 的规则校验，不通过时文件照写、留作凭证，退出码为 1。
 - `build.py` 的校验规则：GSC 内的行 8,105 行、序号 0001–8105 按序排列、每个序号上的字与官方字表一致；GSC 外的行按字频名次排列、都有真实名次、序号从 10000 起连续；以及字频名次与部首号的格式。原始抓取不通过就不写成品。
-- 笔顺表（`data/stroke-order/`）、HSK 3.0 认读字表（`data/hsk30/`）、官方字表（`data/gsc/`）没有抓取脚本：文件是原样拷入的，来源见各自的 README。
+- 上游原始数据（`data/hanziDB.*`）、笔顺表（`data/stroke-order/`）、HSK 3.0 认读字表（`data/hsk30/`）、官方字表（`data/gsc/`）没有抓取脚本：文件是原样拷入的，来源见各自的说明。
 - `data/cedict/cedict-derived-characters.txt` 由 `build.py` 生成，`--check` 会一并校验，不需要手工同步。
 
 ## 来源与许可
 
 - 许可：本仓库的整理、脚本和派生数据以 [CC BY 4.0](LICENSE) 发布，署名方式见上文。
-- `definition` 列里有 291 个值（字表见 `data/cedict/cedict-derived-characters.txt`），连同 `data/cedict/` 的抽取结果，派生自 [CC-CEDICT](https://cc-cedict.org)，按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 提供。再分发时保留 NOTICE.md、署名 CC-CEDICT，并为这部分内容保留 CC BY-SA 4.0。来源与改动说明见 [data/cedict/README.md](data/cedict/README.md)。
-- 两份原始抓取来自 [hanziDB.org](http://hanzidb.org/)，字频基于 Jun Da 的 Modern Chinese Character Frequency List（MTSU），与上游 [ruddfawcett/hanziDB.csv](https://github.com/ruddfawcett/hanziDB.csv) 同源。上游的 MIT 声明保留在 [licenses/hanziDB-MIT.txt](licenses/hanziDB-MIT.txt)。
+- `definition` 列里有 321 个值（字表见 `data/cedict/cedict-derived-characters.txt`），连同 `data/cedict/` 的抽取结果，派生自 [CC-CEDICT](https://cc-cedict.org)，按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 提供。再分发时保留 NOTICE.md、署名 CC-CEDICT，并为这部分内容保留 CC BY-SA 4.0。来源与改动说明见 [data/cedict/README.md](data/cedict/README.md)。
+- 上游仓库的原始数据 `hanziDB.csv` / `hanziDB.json` 与两份 hanziDB.org 抓取来自同一来源，字频基于 Jun Da 的 Modern Chinese Character Frequency List（MTSU）。上游仓库 [ruddfawcett/hanziDB.csv](https://github.com/ruddfawcett/hanziDB.csv) 为 MIT（Rudd Fawcett 2017），声明保留在 [licenses/hanziDB-MIT.txt](licenses/hanziDB-MIT.txt)。
 - Unihan 18.0.0：Unicode, Inc.，Unicode License V3，全文见 [data/unihan/LICENSE](data/unihan/LICENSE)。
 - 《通用规范汉字表》和《HSK 考试大纲》都是官方文件，见 [data/hsk30/README.md](data/hsk30/README.md)。
 - 笔画数：《通用规范汉字笔顺规范》GF 0023-2020（教育部国家语委语言文字规范）的笔顺表。转录文件取自 chinese-typing-practice.com 仓库，自身没有明确的开源许可；见 [data/stroke-order/README.md](data/stroke-order/README.md)。
