@@ -35,8 +35,6 @@ License: CC BY 4.0
 | `data/gsc/gsc_level_{1,2,3}.txt` | 8,105 | 官方三份字表，用来逐字校验；见 [data/gsc/README.md](data/gsc/README.md) |
 | `fetch_general_standard.py`、`fetch_unihan.py`、`fetch_cccedict.py` | | 抓取脚本 |
 | `build.py` | | 不联网：校验原始抓取，用 Unihan 和 CC-CEDICT 补空字段，把 HSK 级别换成 3.0 版，写出成品 |
-| `data/hanziDB.csv` / `data/hanziDB.json` | 10,000 | 上游最初的抓取结果（旧字表 `hanzi_db` 的原始数据，前 100 字各重复一次），仅存档 |
-| `generate.py` | | 上游抓取字频列表的脚本，运行会在根目录写出 `hanzi_db.*`；保留备查，不参与构建 |
 | `LICENSE`、`NOTICE.md`、`licenses/` | | 许可：CC BY 4.0 全文；CC-CEDICT 派生部分的声明；上游的 MIT 声明 |
 
 ## 数据

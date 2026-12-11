@@ -24,9 +24,8 @@ license terms for the derived content: https://creativecommons.org/licenses/by-s
 ## hanziDB.csv
 
 Derived from ruddfawcett/hanziDB.csv (https://github.com/ruddfawcett/hanziDB.csv),
-Copyright (c) 2017 Rudd Fawcett, MIT License. `generate.py`, `viz/`, `data/hanziDB.*`
-and the column layout come from it. Its MIT notice is retained in
-`licenses/hanziDB-MIT.txt`.
+Copyright (c) 2017 Rudd Fawcett, MIT License. The column layout and `.gitignore`
+come from it. Its MIT notice is retained in `licenses/hanziDB-MIT.txt`.
 
 ## Unihan
 
